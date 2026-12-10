@@ -70,12 +70,22 @@ for (const lang of ['ar', 'fr']) {
 }
 // feedback states
 await ev(`window.__jeu.setLang('ar'); true`);
-await ev(`window.__jeu.start(['p01'])`); await ev(`window.__jeu.answer('legit')`); await sleep(2600);
+// the fishing scene, frame by frame (ms after answering)
+const scenesPlan = [
+  ['caught', 'p01', 'legit', [700, 1500, 2300, 2850, 3500, 4900, 5300, 6300]],
+  ['escape', 'p03', 'phish', [2900, 3300, 3550, 4600, 5600]],
+  ['happy', 'r01', 'legit', [500, 1000, 1350, 2800]],
+  ['sad', 'r02', 'phish', [900, 2300]]
+];
+const captions = {};
+for (const [name, id, choice, times] of scenesPlan) {
+  await ev(`window.__jeu.start(['${id}'])`); await sleep(300);
+  const t0 = Date.now(); await ev(`window.__jeu.answer('${choice}')`);
+  for (const ms of times) { const w = ms - (Date.now() - t0); if (w > 0) await sleep(w); await shot(`pond-${name}-${String(ms).padStart(4, '0')}`, '#pond'); }
+  captions[name] = await ev(`document.getElementById('pondTxt').textContent + ' | done=' + window.__jeu.Pond.done`);
+}
+console.log('pond captions:', JSON.stringify(captions));
 await shot('fb-ar-caught', '#scrGame article');
-await ev(`window.__jeu.start(['p03'])`); await ev(`window.__jeu.answer('phish')`); await sleep(1400);
-await shot('fb-ar-escape-mid', '.pond');
-await ev(`window.__jeu.start(['r01'])`); await ev(`window.__jeu.answer('phish')`); await sleep(1500);
-await shot('fb-ar-sad', '#scrGame article');
 
 // full round through the real form
 await ev(`localStorage.removeItem('phish.scores'); window.__jeu.S.screen='start'; document.getElementById('scrStart').hidden=false; document.getElementById('scrGame').hidden=true; true`);
