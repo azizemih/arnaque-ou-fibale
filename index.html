@@ -880,7 +880,7 @@ form label{display:block;font-weight:700;margin-bottom:6px;text-align:start}
 {
 'use strict';
 /* ---------- configuration ---------- */
-const CFG = { SUPABASE_URL: '', SUPABASE_KEY: '' }; // SUPABASE_KEY = Publishable key only
+const CFG = { SUPABASE_URL: 'https://hvniqlvxdfrtcbaigcem.supabase.co', SUPABASE_KEY: 'sb_publishable_ev_d8KAFNLz0EnrD1VDayw_2ESNgTrN' }; // SUPABASE_KEY = Publishable key only
 const REMOTE = Boolean(CFG.SUPABASE_URL && CFG.SUPABASE_KEY);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = id => document.getElementById(id);
@@ -1494,15 +1494,17 @@ const Pond = (() => {
 /* ---------- game state ---------- */
 const S = { qs: [], i: 0, score: 0, streak: 0, answers: [], res: null, open: new Set(), partie: null, pseudo: '', busy: false, final: null, screen: 'start' };
 const pts = d => 100 + 50 * (Number(d) - 1);
-let sb = null;
+let sbP = null;   // one shared load of supabase-js, even if several calls arrive at once
 function loadSb() {
-  if (sb) return Promise.resolve(sb);
-  return new Promise((ok, ko) => {
+  if (sbP) return sbP;
+  sbP = new Promise((ok, ko) => {
     const s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-    s.onload = () => { try { sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY); ok(sb); } catch (e) { ko(e); } };
+    s.onload = () => { try { ok(window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY)); } catch (e) { ko(e); } };
     s.onerror = ko; document.head.append(s);
   });
+  sbP.catch(() => { sbP = null; });   // allow a retry after a network failure
+  return sbP;
 }
 async function rpc(name, args) {
   const c = await loadSb();
@@ -1695,8 +1697,9 @@ function top10(list) {
   }
   return [...m.values()].sort((a, b) => b.score - a.score || String(a.created_at).localeCompare(String(b.created_at))).slice(0, 10);
 }
-let boardRows = [];
+let boardRows = [], boardSeq = 0;
 async function loadBoards() {
+  const seq = ++boardSeq;   // a slow older request must never overwrite a newer one
   let list = [];
   if (REMOTE) {
     try {
@@ -1705,6 +1708,7 @@ async function loadBoards() {
       if (error) throw error; list = data || [];
     } catch (e) { console.error(e); }
   } else list = store.get('phish.scores', []);
+  if (seq !== boardSeq) return;
   boardRows = top10(Array.isArray(list) ? list : []);
   renderBoards();
 }
