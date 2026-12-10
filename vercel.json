@@ -1,0 +1,5 @@
+{
+  "buildCommand": "echo \"static site: serving site/ (answers removed)\"",
+  "installCommand": "echo skip",
+  "outputDirectory": "site"
+}
