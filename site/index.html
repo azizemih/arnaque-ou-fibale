@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>احتيال أم حقيقية؟</title>
 <meta name="claude:search" content="لعبة تعليمية للتوعية بالاحتيال الإلكتروني: يرى اللاعب رسائل SMS وبريدًا ومكالمات ورموز QR كما تصل في الواقع، ويحكم إن كانت احتيالًا أم حقيقية، ثم يتعلم العلامات. واجهة بطاقات بيضاء فوق عالم بحري متحرك بأسماك وأعشاب وفقاعات. Phishing quiz game in Arabic, English and French.">
-<meta name="description" content="لعبة تعليمية: رسائل كما تصلك في الواقع، احكم عليها: احتيال أم حقيقية؟ ثم تعلّم كيف تكشف الخدعة. بالعربية والإنجليزية والفرنسية.">
+<meta name="description" content="Phishing or real? A trilingual (Arabic, English, French) game where young people in Mauritania judge 20 realistic messages (SMS, email, QR, deepfake calls, ClickFix, BEC…) and learn the signs. Answers and scores are checked server-side with Supabase. — لعبة تعليمية: احكم على الرسائل، احتيال أم حقيقية؟">
 <meta name="theme-color" content="#0b4f7e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="احتيال أم حقيقية؟">
@@ -154,6 +154,8 @@ form label{display:block;font-weight:700;margin-bottom:6px;text-align:start}
 .board .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .board .sc{font-weight:800;color:#0b4f7e;white-space:nowrap}
 .board .empty{display:block;text-align:center;color:var(--muted)}
+.about p{margin:0 0 10px;color:#2c4656}
+.about p:last-child{margin:0;font-size:.95rem;color:var(--muted)}
 .foot{color:#cfe9f5;text-align:center;font-size:.85rem;margin:6px 0 0;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 
 /* hud */
@@ -535,6 +537,12 @@ form label{display:block;font-weight:700;margin-bottom:6px;text-align:start}
       <h2 data-i="top10">🏆 أفضل 10 لاعبين</h2>
       <ol class="board" id="boardStart"></ol>
     </div>
+    <div class="card about">
+      <h2 data-i="aboutT">ℹ️ عن المشروع</h2>
+      <p data-i="about1"></p>
+      <p data-i="about2"></p>
+      <p data-i="about3"></p>
+    </div>
   </section>
 
   <section id="scrGame" hidden>
@@ -914,6 +922,10 @@ ar: {
   advLegit:'نصيحتك: الحذر جيد، لكن ليست كل رسالة فخًا. إن كانت متوقعة، ومن مصدر صحيح، ولا تطلب شيئًا حساسًا، فهي غالبًا حقيقية.',
   advMix:'نصيحتك: تحقّق من المرسل الحقيقي ومن الطلب، ولا تتخذ قرارك تحت ضغط الوقت.',
   replay:'🔁 العب مرة أخرى',
+  aboutT:'ℹ️ عن المشروع',
+  about1:'«احتيال أم حقيقية؟» تدريب عملي على كشف الاحتيال الإلكتروني، موجّه للطلاب والشباب في موريتانيا. في اللعبة 30 رسالة واقعية بأسماء خيالية: رسوم جمارك مزيفة، نطاق بحرف شبيه، روابط بحيلة @، رموز QR مزيفة، مكالمات deepfake، ClickFix، احتيال البريد المهني (BEC)، تطبيقات OAuth خبيثة… ورسائل حقيقية خادعة أيضًا.',
+  about2:'في كل جولة 20 رسالة من الأسهل إلى الأخبث: تحكم على الرسالة، وتفحص تفاصيلها المخفية، ثم تتعلم 3 علامات تكشفها، والسمكة تنجو أو تعلق في الصنّارة حسب حكمك.',
+  about3:'التقنية: صفحة واحدة HTML وCSS وJavaScript بلا إطار، ورسوم SVG متحركة. وفي Supabase تبقى الأجوبة مخفية في قاعدة البيانات (RLS)، والتصحيح وحساب النقاط يتمان عبر ثلاث دوال security definer، فالمتصفح لا يرسل النقاط أبدًا.',
   foot:'كل الأسماء والشركات والأرقام والروابط في هذه اللعبة خيالية، والروابط نص لا يمكن الضغط عليه.',
   nameErr:'اكتب اسمًا من 2 إلى 20 حرفًا.', netErr:'تعذّر الاتصال بالخادم. تحقق من الإنترنت وحاول مرة أخرى.', loading:'جارٍ التحميل…',
   smsSub:'رسالة نصية', to:'إلى: أنا', inbox:'📥 البريد الوارد', heard:'ما سمعته في المكالمة:',
@@ -949,6 +961,10 @@ en: {
   advLegit:'Tip: caution is good, but not every message is a trap. If it is expected, from the right source, and asks for nothing sensitive, it is usually real.',
   advMix:'Tip: check the real sender and what is being asked, and never decide under time pressure.',
   replay:'🔁 Play again',
+  aboutT:'ℹ️ About this project',
+  about1:'“Phishing or real?” is hands-on anti-scam training for students and young people in Mauritania. It holds 30 realistic messages with fictional names: fake customs fees, lookalike domains, @-trick links, swapped QR codes, deepfake calls, ClickFix, business email compromise (BEC), malicious OAuth apps… and genuine messages that look suspicious too.',
+  about2:'Each round has 20 messages from easiest to sneakiest: you judge the message, inspect its hidden details, then learn 3 signs that give it away, while the fish escapes or gets hooked depending on your verdict.',
+  about3:'Tech: a single HTML, CSS and JavaScript page with no framework, and animated SVG. With Supabase, answers stay hidden in the database (RLS); checking and scoring run in three security-definer functions, so the browser never sends a score.',
   foot:'All names, companies, numbers and links in this game are fictional, and links are plain text that cannot be clicked.',
   nameErr:'Enter a name of 2 to 20 characters.', netErr:'Could not reach the server. Check your connection and try again.', loading:'Loading…',
   smsSub:'Text message', to:'To: me', inbox:'📥 Inbox', heard:'What you hear on the call:',
@@ -984,6 +1000,10 @@ fr: {
   advLegit:'Conseil : la prudence est bonne, mais tout message n’est pas un piège. S’il est attendu, vient de la bonne source et ne demande rien de sensible, il est souvent vrai.',
   advMix:'Conseil : vérifiez le vrai expéditeur et la demande, et ne décidez jamais sous la pression du temps.',
   replay:'🔁 Rejouer',
+  aboutT:'ℹ️ À propos du projet',
+  about1:'« Arnaque ou vrai ? » est un entraînement pratique contre les arnaques en ligne, pour les étudiants et les jeunes en Mauritanie. Il contient 30 messages réalistes aux noms fictifs : faux frais de douane, domaines sosies, liens piégés avec @, QR codes remplacés, appels deepfake, ClickFix, fraude au président (BEC), applications OAuth malveillantes… et de vrais messages qui ont l’air suspects.',
+  about2:'Chaque partie compte 20 messages, du plus facile au plus vicieux : vous jugez le message, inspectez ses détails cachés, puis apprenez 3 indices qui le trahissent, pendant que le poisson s’échappe ou mord à l’hameçon selon votre verdict.',
+  about3:'Technique : une seule page HTML, CSS et JavaScript sans framework, et du SVG animé. Avec Supabase, les réponses restent cachées dans la base (RLS) ; la correction et le score passent par trois fonctions security definer, le navigateur n’envoie donc jamais de score.',
   foot:'Tous les noms, entreprises, numéros et liens de ce jeu sont fictifs, et les liens sont du texte non cliquable.',
   nameErr:'Entrez un nom de 2 à 20 caractères.', netErr:'Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.', loading:'Chargement…',
   smsSub:'SMS', to:'À : moi', inbox:'📥 Boîte de réception', heard:'Ce que vous entendez :',
